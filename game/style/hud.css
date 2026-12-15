@@ -45,7 +45,15 @@ time svg.icon {width:1em;height:1em}
 #fuse:after {content:'✦';position:absolute;right:0;top:50%;transform:translate(50%,-50%);font-size:1.8rem;color:#fffce9;text-shadow:0 0 .3rem var(--time),0 0 .6rem var(--time)}
 #game[data-time=low] {--time:var(--gold)}
 #game[data-time=urgent] {--time:#ff655c}
-[data-time=urgent] .effects {box-shadow:inset 0 0 2.5rem #fc332b;animation:pulse .8s infinite alternate}
+[data-time=urgent] .effects {
+  background:radial-gradient(ellipse at center,transparent 60%,#9a092644);
+  box-shadow:inset 0 0 1.25rem #fc332b89;
+  animation:pulse .5s ease-in-out infinite alternate;
+}
+[data-time=urgent] #fuse,[data-time=urgent] time {
+  animation:flare .5s ease-in-out infinite alternate;
+}
+[data-time=urgent] .track {background:linear-gradient(90deg,#601e39,#321a36);box-shadow:inset 0 0 0 .08rem #ff726977}
 footer {margin-top:2.1rem}
 footer > div {width:36%}
 footer > div:last-child {justify-content:flex-end}

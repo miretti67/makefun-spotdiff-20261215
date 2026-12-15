@@ -69,6 +69,26 @@ async function playAll(url) {
     const spots = await page.evaluate(i => OddPair.scenes[i].differences, index);
     assert.equal(await read('#left'), String(spots.length));
     const layers = page.locator('.effects');
+    const glints = page.locator('.glint');
+    if (!index) {
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.ok(await glints.evaluateAll(nodes => nodes.length === 6 && nodes.every(el =>
+        !el.getAnimations().length && getComputedStyle(el).opacity === '0')));
+      await page.emulateMedia({reducedMotion:'no-preference'});
+    }
+    const [left, right] = await layers.evaluateAll(async panels => {
+      const pairs = panels.map(panel => [...panel.querySelectorAll('.glint')]);
+      await Promise.all(pairs.flat().map(el => el.getAnimations()[0].ready));
+      return pairs.map(nodes => nodes.map(el => {
+        const animation = el.getAnimations()[0];
+        const {left, top, opacity, scale, animationDelay} = getComputedStyle(el);
+        return {left, top, opacity, scale, animationDelay, start:animation.startTime,
+          time:animation.currentTime, shared:animation.timeline === document.timeline};
+      }));
+    });
+    assert.equal(left.length, 3);
+    assert.ok(left.every(g => g.shared && g.start !== null));
+    assert.deepEqual(left, right);
     for (const [i,d] of spots.entries()) {
       const box = await layers.nth(i % 2).boundingBox();
       await page.mouse.click(box.x + box.width*d.x/800, box.y + box.height*d.y/600);

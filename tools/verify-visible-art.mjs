@@ -31,6 +31,20 @@ try {
     const results = [];
     for (const scene of OddPair.scenes) {
       const complete = await pixels(scene.render(scene.after));
+      // Include changes beyond the hit boxes, such as beams or shadows.
+      const before = await pixels(scene.render());
+      for (const [cx,cy] of OddPair.reflections[scene.index]) {
+        for (let y = cy-13; y <= cy+13; y++) {
+          for (let x = cx-13; x <= cx+13; x++) {
+            const i = (y*800+x)*4;
+            for (let channel = i; channel < i+3; channel++) {
+              if (Math.abs(complete[channel]-before[channel]) > 2) {
+                throw Error(scene.title + ' glint overlaps changed pixels at ' + x + ',' + y);
+              }
+            }
+          }
+        }
+      }
       for (const spot of scene.differences) {
         const omitted = new Set(scene.after);
         omitted.delete(spot.id);
@@ -60,7 +74,7 @@ try {
   for (const {title, id, count} of measurements) {
     assert.ok(count >= 80, title + ' / ' + id + ' has only ' + count + ' distinct clickable pixels');
   }
-  console.log('119 independently visible changes within their own clickable regions.');
+  console.log('119 independently visible changes within their own clickable regions, clear of glints.');
 } finally {
   await browser.close();
 }

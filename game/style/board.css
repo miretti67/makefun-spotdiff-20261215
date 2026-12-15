@@ -34,9 +34,11 @@
   stroke-width:1.47cqw;
   vector-effect:non-scaling-stroke;
   paint-order:stroke;
-  stroke-dasharray:none;
+  stroke-dasharray:1;
+  rotate:-90deg;
+  transform-origin:center;
   stroke-linecap:round;
-  animation:circle .4s ease-out;
+  animation:circle .38s ease-out;
 }
 .marker circle.rim {stroke:#fffdeb;stroke-width:2.23cqw}
 .panel:focus-visible:not(:has(.cursor)) {outline:none}
@@ -46,7 +48,7 @@
   display:grid;place-items:center;
   font:1000 2.6cqw/1 Nunito,sans-serif;
   border-radius:50%;width:4.7cqw;aspect-ratio:1;
-  border:.35cqw solid white;color:white;
+  border:.35cqw solid white;color:white;animation:pop .26s .22s backwards;
 }
 .badge.below {top:90%}
 .missed {--accent:#cf9cff}

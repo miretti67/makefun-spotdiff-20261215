@@ -74,6 +74,7 @@
     OddPair.clearLamp();
     OddPair.playMusic();
     screen = game.status;
+    document.getElementById('game').dataset.time = 'finished';
     if (screen === 'won') {
       store.record(game);
       sfx.win(game.stars);

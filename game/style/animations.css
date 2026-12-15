@@ -1,7 +1,15 @@
 @keyframes pop {0% {scale:0} 70% {scale:1.17} 100% {scale:1}}
-@keyframes circle {from {stroke-dashoffset:1;stroke-dasharray:1} to {stroke-dashoffset:0;stroke-dasharray:1}}
+@keyframes circle {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes glimmer {0%,35%,100% {opacity:.06;scale:.58} 16% {opacity:.88;scale:1}}
+.glint {
+  position:absolute;translate:-50% -50%;width:3%;aspect-ratio:1;
+  background:#fffbe1;opacity:0;animation:glimmer 6.3s infinite ease-in-out;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+[data-time=finished] .glint {display:none}
 @keyframes peek {50% {opacity:0}}
-@keyframes pulse {to {box-shadow:inset 0 0 1rem #ff332b33}}
+@keyframes pulse {to {box-shadow:inset 0 0 2.2rem .28rem #fc332baf}}
+@keyframes flare {to {filter:brightness(1.43) drop-shadow(0 0 .42rem #ff4c2e)}}
 @keyframes float {0% {opacity:0} 20%, 60% {opacity:1} 100% {opacity:0;transform:translateY(-2rem)}}
 @keyframes ripple {from {scale:.3} to {scale:1.6;opacity:0}}
 @keyframes sweep {
@@ -9,12 +17,21 @@
   23%,76% {transform:none;opacity:1}
   100% {opacity:0}
 }
-@keyframes sprinkle {to {transform:rotate(var(--a)) translateY(-5rem) scale(0)}}
+@keyframes sprinkle {
+  from {transform:rotate(var(--a)) translateY(-1.3rem) scale(.2);opacity:0}
+  28% {opacity:1}
+  48% {transform:rotate(var(--a)) translateY(-3.55rem) scale(1.25)}
+  to {transform:rotate(var(--a)) translateY(-5rem) scale(0);opacity:0}
+}
 .burst {position:absolute;translate:-50% -50%;aspect-ratio:1}
-.burst i {position:absolute;top:50%;left:50%;background:#fffcb1;width:.36rem;height:.72rem;border-radius:80%;animation:sprinkle .72s both;transform:rotate(var(--a)) translateY(-1rem)}
+.burst i {position:absolute;top:50%;left:50%;translate:-50% -50%;background:#fffcb1;width:.36rem;height:.72rem;border-radius:80%;animation:sprinkle .65s .08s both}
+.burst i:nth-child(even) {background:white;width:.9rem;height:.9rem;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
 @keyframes fall {from {top:-10%} to {top:110%;transform:rotate(720deg)}}
 .confetti {position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .confetti i {position:absolute;width:.4rem;height:.82rem;background:var(--gold);animation:fall 1.6s ease-in both}
 .confetti i:nth-child(3n) {background:#fd7869}
 .confetti i:nth-child(3n+1) {background:var(--aqua)}
 .still * {animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce) {
+  * {animation:none!important;transition:none!important}
+}

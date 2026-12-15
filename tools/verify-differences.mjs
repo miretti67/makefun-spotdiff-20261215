@@ -4,7 +4,7 @@ const sceneNames = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','
   'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden','midnightLibrary','harvestFair'];
 for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/sceneRegistry',
   ...sceneNames.map(n=>'scenes/'+n),'scenes/spotBounds','core/differenceModel',
-  'core/hitTesting','core/scoring','core/huntModes','core/dailyChallenge','core/gameSession']) {
+  'core/hitTesting','core/scoring','core/huntModes','core/dailyChallenge','core/gameSession','ui/sceneGlints']) {
   await import('../game/src/'+script+'.js');
 }
 const {scenes, rules, scoring, GameSession, hitTest, scenePoint} = OddPair;
@@ -22,6 +22,14 @@ for (const scene of scenes) {
   const game = new GameSession(scene);
   for (const spot of spots) {
     const {id,x,y,r} = spot;
+    // A glint extends 12 units at full scale. Leave another 12 clear of both
+    // the artwork envelope and the circular hit area, including tap grace.
+    const [l,t,rightEdge,b] = spot.bounds;
+    for (const [gx,gy] of OddPair.reflections[scene.index]) {
+      const gap = Math.hypot(Math.max(l-gx,gx-rightEdge,0),Math.max(t-gy,gy-b,0));
+      assert.ok(gap >= 24 && Math.hypot(x-gx,y-gy) >= r+rules.grace+24,
+        scene.title + ' glint near ' + id);
+    }
     assert.ok(scene.render(new Set([id])) !== left, id);
     const except = new Set(scene.after);
     except.delete(id);
