@@ -1,5 +1,5 @@
 // Light ripples through a kelp forest over a pearl diver's lost treasure.
-OddPair.register('Coral Reef Aquarium', '#ff5144', [
+OddPair.register('Coral Reef Aquarium', '#ff3656', [
   ['pearl', 'easy', 'missing', 'The oyster lost its pearl'],
   ['stripe', 'medium', 'count', 'A white stripe disappeared'],
   ['keyhole', 'medium', 'shape', 'The lock became a heart'],
@@ -52,6 +52,29 @@ OddPair.register('Coral Reef Aquarium', '#ff5144', [
       repeat(6, i => drawBubble(752 + 18 * Math.cos(i * 4), 211 + 33 * i, i % 3 * 5 + 7));
   }
 
+  function drawSeaFan(x, y, scale) {
+    return at(x, y, repeat(8, i => at(0, 0,
+      path('M0 0Q-25 -28 -7 -77Q12 -87 9 -66Q-3 -39 0 0', i % 2 ? '#a875ee' : '#6755c3') +
+      dot(0, -73, 9, '#efa1e4', 6) + dot(0, -73, 6, violet, 3), i * 16 - 56, 1 - i % 3 * .13)),
+    7, scale);
+  }
+
+  function drawSandDollar(x, y, scale) {
+    return at(x, y, shade(0, 7, 28, 6) + dot(0, 0, 25, pearl, 15) +
+      repeat(5, i => at(0, 0, dot(0, -8, 3, '#e0a17a', 6), 72 * i)), -18, scale);
+  }
+
+  function drawStarfish() {
+    return at(616, 556, star(0, 4, 41, '#e7783c') + star(0, 0, 41, coral) +
+      repeat(5, i => at(0, 0, dot(0, -23, 3, pearl) + dot(0, -13, 2, gold), 72 * i)) +
+      dot(0, 0, 6, gold), 17);
+  }
+
+  function drawSeagrass() {
+    return at(451, 444, repeat(8, i => leaf(0, 0, 57 + i * 21 % 69, -52 + i * 15,
+      i % 2 ? '#1a8582' : '#30c899'))) + drawSeaFan(461, 449, .7);
+  }
+
   function drawClownfish() {
     return at(166, 153, path('M-69 0Q-139 -73 -110 0Q-139 73 -69 0', coral, ink, 4) +
       path('M-52 -38Q-31 -83 24 -38L7 35Q-49 85 -52 33', coral, ink, 4) +
@@ -59,7 +82,8 @@ OddPair.register('Coral Reef Aquarium', '#ff5144', [
       path('M-59 -33Q-76 0 -59 33L-40 40Q-61 0 -40 -40ZM30 -43Q9 0 30 43L45 39Q23 6 45 -39', pearl) +
       spot('stripe', v => v ? '' : path('M-19 -45Q-38 0 -19 45L1 46Q-16 0 1 -46Z', pearl)) +
       dot(59, -8, 14, pearl) + dot(62, -8, 10, ink) + dot(65, -12, 4, pearl) +
-      line('M62 15q9 8 18 0', ink, 4) + dot(49, 12, 9, coral, 6), -8);
+      line('M62 15q9 8 18 0', ink, 4) + dot(49, 12, 9, coral, 6) +
+      line('M-103 -18l13 13m-16 5h14m-11 17l13 -12', '#ffb66d', 4), -8);
   }
 
   function drawFlipper(x, y, a) {
@@ -72,6 +96,7 @@ OddPair.register('Coral Reef Aquarium', '#ff5144', [
       path('M68 -3L140 12L65 27', mint) + dot(0, 0, 106, pearl, 62) +
       dot(0, -11, 103, '#167370', 63) + repeat(5, i => at(-71 + i * 35, -9 - 22 * Math.sin(i * .8),
         star(0, 0, 31, i % 2 ? '#36985e' : '#9ccb4e', 6, .85), 14)) +
+      line('M-54 7Q0 51 80 6', '#99da58', 6) +
       dot(1, -15, 34, '#d8e95e', 31) + dot(1, -15, 29, '#62b555', 26) +
       spot('shell', v => v ? star(1, -15, 23, pearl, 7, .6) + dot(1, -15, 9, gold) : '') +
       drawFlipper(-22, 33, -9) + drawFlipper(74, 28, -56) +
@@ -113,7 +138,8 @@ OddPair.register('Coral Reef Aquarium', '#ff5144', [
       dot(0, -53, 19, i % 2 ? '#b778d9' : '#f5b2ee', 51), i * 17 - 68)) +
       dot(0, 18, 91, violet, 22) + glow(0, -9, 78, .74) +
       spot('pearl', gone => gone ? '' : dot(0, -10, 31, '#ffd8ef') + dot(-6, -17, 22, pearl) +
-        shine(11, -35, 12)) + path('M-90 17Q-9 106 90 17Q0 45 -90 17', '#bd79db'));
+        shine(11, -35, 12)) + path('M-90 17Q-9 106 90 17Q0 45 -90 17', '#bd79db') +
+      repeat(9, i => dot(16 * i - 64, 49 - (i - 4) ** 2, 3, pearl)));
   }
 
   function drawTreasure() {
@@ -141,10 +167,12 @@ OddPair.register('Coral Reef Aquarium', '#ff5144', [
   }
 
   return drawLagoon() + drawKelp(36, 477, 1.27) + drawKelp(769, 437, 1.01) +
-    drawCoral(204, 461, .89, '#f16b56') + drawCoral(760, 407, .92, '#ff8864') + drawBubbles() +
+    drawCoral(204, 461, .89, '#f16b56') + drawCoral(760, 407, .92, '#ff8864') +
+    drawSeagrass() + drawBubbles() +
     cast(drawClownfish() + drawTurtle() + drawAngelfish(657, 265, .85, true) +
       drawAngelfish(561, 272, .59) + spot('curl', drawSeahorse) + drawOctopus()) +
     cast(drawOyster() + drawTreasure() + spot('urchin', drawUrchin) + drawCoins()) +
-    drawKelp(787, 616, .63) + drawCoral(17, 612, .85, coral) + star(616, 559, 41, coral, 5, .5, .3) +
+    drawKelp(787, 616, .63) + drawCoral(17, 612, .85, coral) + drawStarfish() +
+    drawSeaFan(749, 603, .92) + drawSandDollar(189, 565, .85) + drawSandDollar(413, 500, .67) +
     repeat(10, i => shine(73 + i * 69, 437 + i * 41 % 135, i % 2 ? 7 : 10));
 });

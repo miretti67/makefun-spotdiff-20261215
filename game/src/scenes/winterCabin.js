@@ -121,7 +121,22 @@ OddPair.register('Winter Cabin Evening', '#55ffcf', [
       rect(-21, 7, 42, 6, gold, 3));
   }
 
-  return drawLodge() + drawSnowfall() + drawMantel() + drawFire() + cast(drawWreath()) +
+  function drawFairyLights() {
+    return line('M415 0Q614 99 799 0', night, 4) + repeat(13, i => {
+      const t = i / 12;
+      return at(415 + 398 * t - 14 * t * t, 198 * t * (1 - t),
+        glow(0, 8, 29, .85) + dot(0, 8, 6, i % 2 ? snow : gold, 9));
+    });
+  }
+
+  function drawCandlesticks() {
+    return repeat(2, i => at(289 + 33 * i, 167, dot(0, 6, 18, gold, 6) +
+      rect(-11, -24 - i * 17, 22, 32 + i * 17, snow, 5) +
+      glow(0, -34 - i * 17, 36) + flame(0, -24 - i * 17, gold, .85)));
+  }
+
+  return drawLodge() + drawSnowfall() + drawFairyLights() + drawMantel() + drawFire() +
+    cast(drawWreath() + drawCandlesticks()) +
     at(65, 203, spot('stocking', drawStocking), 12) + at(334, 204, drawStocking(false), -13) +
     line('M395 0V74M41 0V68', ink, 4) + spot('glove', drawMitten) +
     drawBell(41, 64) + spot('bell', gone => gone ? '' : drawBell(63, 95)) +

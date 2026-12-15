@@ -42,7 +42,11 @@ OddPair.register('Moon Garden Rover', '#ff69ae', [
 
   function drawLandscape() {
     const rng = random(394);
-    return rect(0, 0, 800, 600, grad('sky')) + skyStars(591, 175, 336) + glow(164, 121, 141, .48) +
+    return rect(0, 0, 800, 600, grad('sky')) + skyStars(591, 175, 336) +
+      repeat(140, () => {
+        const x = rng() * 810;
+        return dot(x, 282 - x * .35 + 93 * rng(), .5 + 1.8 * rng(), '#ffaefc77');
+      }) + glow(164, 121, 141, .48) +
       spot('earth', drawEarth) + spot('comet', drawComet) + drawSatellite() +
       path('M0 294L68 218L130 276L225 213L315 294L422 224L519 299L735 183L800 235V369H0', '#7861b9') +
       path('M0 300L68 218L47 284L225 213L182 274L422 224L381 299L735 183L640 284L800 235V349H0',
@@ -59,11 +63,25 @@ OddPair.register('Moon Garden Rover', '#ff69ae', [
       dot(2, 1, 41, '#584990', 10), -8);
   }
 
+  function drawSurveyFlag() {
+    return at(48, 234, line('M0 -114V39', ice, 6) + dot(0, -114, 6, gold) +
+      path('M-3 -108Q33 -123 60 -95V-52Q40 -74 -3 -65Z', rose) + star(30, -86, 16, ice));
+  }
+
+  function drawRocks(x, y, size) {
+    return at(x, y, repeat(4, i => at(i * 24, Math.sin(2 * i) * 10,
+      shade(0, 0, 22, 4) + path('M-19 0L-6 -20L9 -23L24 0Z', '#665aa2') +
+      path('M-19 0L-6 -20L9 -23L0 -9Z', '#e0ccff'), 0, i % 2 ? .7 : 1)), 0, size);
+  }
+
   function drawHabitat() {
-    return at(665, 301, rect(-89, -71, 187, 85, '#767cbc', 38) +
+    return at(665, 301, line('M-49 -69V-119M-70 -69V-104', shadow, 6) +
+      dot(-49, -119, 8, rose) + dot(-70, -104, 5, mint) +
+      rect(-89, -71, 187, 85, '#767cbc', 38) +
       rect(-85, -79, 177, 77, ice, 32) + rect(-85, -22, 174, 12, pink) +
       line('M-30 -77V-1M27 -77V-1', '#ada5d9', 5) + drawPort(-53) + drawPort(0) +
-      spot('port', v => v ? drawPort(54) : '') + line('M-95 14H97', shadow, 9));
+      spot('port', v => v ? drawPort(54) : '') + line('M-95 14H97', shadow, 9) +
+      repeat(9, i => dot(-72 + 18 * i, 5, 3, i % 3 ? gold : sky)));
   }
 
   function drawPort(x) {
@@ -99,6 +117,7 @@ OddPair.register('Moon Garden Rover', '#ff69ae', [
       dot(0, 0, 99, '#9dbcef', 96) + dot(0, -6, 98, ice, 94) + dot(0, -4, 86, shadow, 78) +
       dot(0, -8, 79, '#343075', 70) + path('M-69 15Q0 50 69 15Q0 97 -69 15', '#6959bc') +
       line('M-62 -36Q-48 -61 -19 -62', '#91eafa', 10) + shine(51, -37, 13, ice) +
+      repeat(12, i => at(0, -5, dot(0, -88, 3, '#948bc5'), 30 * i)) +
       repeat(2, i => at(i ? 31 : -31, -4, dot(0, 0, 10, mint, 15) + dot(-2, -5, 4, ice) +
         dot(8, 24, 12, pink, 6))) + line('M-12 10q12 13 24 0', ice, 5) +
       spot('shoot', v => v ? leaf(0, -98, 48, -54, mint) + leaf(0, -98, 44, 36, '#8cdc53') : ''));
@@ -136,10 +155,12 @@ OddPair.register('Moon Garden Rover', '#ff69ae', [
       plant(717, 396, .8, mint, '#9acd59') + pot(717, 380, .72) +
       rect(532, 399, 250, 86, grad('gold'), 21) + rect(530, 416, 254, 37, ice, 12) +
       dot(557, 433, 13, rose) + dot(756, 433, 13, rose) + label(655, 442, 'LUNA 10', 21, shadow) +
+      repeat(7, i => rect(608 + 14 * i, 461, 8, 15, shadow, 4)) +
       drawWheel(586, true) + drawWheel(723, false);
   }
 
-  return drawLandscape() + spot('crater', v => v ? '' : drawCrater()) + drawHabitat() +
+  return drawLandscape() + drawSurveyFlag() + spot('crater', v => v ? '' : drawCrater()) + drawHabitat() +
     cast(drawGreenhouse() + drawSuit() + drawRover()) +
+    drawRocks(18, 573, 1.2) + drawRocks(220, 529, .82) + drawRocks(699, 594, 1.21) +
     repeat(9, i => shine(66 + 77 * i, 474 + i * 37 % 116, 5 + i % 4));
 });

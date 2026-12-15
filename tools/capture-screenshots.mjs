@@ -1,95 +1,131 @@
+// A real play-through with a controlled clock. Keep the lossless 2× captures for review.
 import assert from 'node:assert/strict';
-import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {openBrowser, localGame} from './browser.mjs';
 
-const names = JSON.parse(readFileSync('shots.json','utf8'));
-const viewport = {width:1280,height:720};
-mkdirSync('out/preview',{recursive:true});
-mkdirSync('screenshots',{recursive:true});
+const names = JSON.parse(readFileSync('shots.json', 'utf8'));
+const viewport = {width:1280, height:720};
+mkdirSync('out/preview', {recursive:true});
+mkdirSync('screenshots', {recursive:true});
+
+function encodePostcard(name, source) {
+  const filter = 'scale=1280:720:flags=lanczos,format=yuvj444p';
+  for (let q = 2; q <= 16; q++) {
+    const jpeg = execFileSync('ffmpeg', [
+      '-v','error','-i',source,'-vf',filter,'-frames:v','1','-c:v','mjpeg',
+      '-q:v',String(q),'-f','image2pipe','pipe:1'
+    ]);
+    if (jpeg.length > 245000) continue;
+    const size = jpeg.indexOf(Buffer.from([255,192]));
+    assert.ok(size > 0);
+    const width = jpeg.readUInt16BE(size + 7);
+    const height = jpeg.readUInt16BE(size + 5);
+    assert.deepEqual([width, height], [1280, 720]);
+    writeFileSync('screenshots/' + name, jpeg);
+    console.log(name, width, height, jpeg.length, 'bytes, q', q);
+    return;
+  }
+  throw Error('Image too large for submission ' + name);
+}
+
 const browser = await openBrowser();
-
 try {
-  const page = await browser.newPage({viewport});
+  const page = await browser.newPage({viewport, deviceScaleFactor:2});
   const errors = [];
-  page.on('pageerror',e=>errors.push(e.message));
-  page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
-  page.setDefaultTimeout(4000);
-
-  // Advance the browser clock between real clicks. All scores, unlocks and rings
-  // come from normal play. No saved data is injected.
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('requestfailed', r => errors.push(r.url()));
+  page.on('request', r => { if (!/^(file|data):/.test(r.url())) errors.push(r.url()); });
+  page.setDefaultTimeout(7000);
   const epoch = new Date('2026-12-15T12:00:00Z');
   await page.clock.install({time:epoch});
   await page.clock.pauseAt(new Date(+epoch + 1000));
   await page.goto(localGame);
-  const advance = ms=>page.clock.fastForward(ms);
-  const press = key=>page.keyboard.press(key);
-  const click = action=>page.click('[data-action="'+action+'"]');
+  const advance = ms => page.clock.fastForward(ms);
+  const press = key => page.keyboard.press(key);
+  const click = action => page.click('[data-action="' + action + '"]');
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Animation.enable');
 
-  async function capture(i) {
-    const name = names[i];
-    await cdp.send('Animation.setPlaybackRate',{playbackRate:0});
-    const png = await page.screenshot({path:'out/preview/'+name.replace('.jpg','.png')});
-    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1280,720]);
-    for (let quality=94;quality>=60;quality-=2) {
-      const jpeg = await page.screenshot({type:'jpeg',quality});
-      if (jpeg.length>245000) continue;
-      const size = jpeg.indexOf(Buffer.from([255,192]));
-      assert.ok(size>0);
-      assert.deepEqual([jpeg.readUInt16BE(size+7),jpeg.readUInt16BE(size+5)],[1280,720]);
-      writeFileSync('screenshots/'+name,jpeg);
-      console.log(name,'1280×720,',jpeg.length,'bytes, quality',quality);
-      await cdp.send('Animation.setPlaybackRate',{playbackRate:1});
-      return;
-    }
-    throw Error('Image too large: '+name);
+  async function capture(slot) {
+    const name = names[slot];
+    const path = 'out/preview/' + name.replace('.jpg','.png');
+    await cdp.send('Animation.setPlaybackRate', {playbackRate:0});
+    const png = await page.screenshot({path});
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2560, 1440]);
+    await cdp.send('Animation.setPlaybackRate', {playbackRate:1});
+    encodePostcard(name, path);
   }
 
   await click('play');
-  for (let index=0;index<6;index++) {
+  await click('begin');
+  for (let index = 0; index < 10; index++) {
     if (index) await press('n');
-    const spots = await page.evaluate(i=>OddPair.scenes[i].differences,index);
+    if (index === 7) {
+      await click('menu');
+      await click('free');
+      await page.mouse.move(6,6);
+      await page.waitForTimeout(350);
+      await capture(2);
+      await press('8');
+      await click('begin');
+    }
+    if (index === 9) {
+      await click('menu');
+      await press('0');
+      await page.click('[data-mode="Expert"]');
+      await click('begin');
+    }
+    const spots = await page.evaluate(i => OddPair.scenes[i].differences, index);
     const layers = page.locator('.effects');
-    const boxes = [await layers.first().boundingBox(),await layers.last().boundingBox()];
+    const boxes = [await layers.first().boundingBox(), await layers.last().boundingBox()];
     const found = new Set();
+
     async function find(id) {
-      const spot = spots.find(d=>d.id===id);
-      const box = boxes[found.size%2];
-      await page.mouse.click(box.x+spot.x*box.width/800,box.y+spot.y*box.height/600);
+      const spot = spots.find(d => d.id === id);
+      const box = boxes[found.size % 2];
+      await page.mouse.click(box.x + spot.x*box.width/800, box.y + spot.y*box.height/600);
       found.add(id);
-      assert.equal(await page.textContent('#left'),String(spots.length-found.size),id);
+      assert.equal(await page.textContent('#left'), String(spots.length - found.size), id);
       await advance(460);
     }
 
-    if (index===0) {
-      await advance(65200);
-      for (const id of ['lantern','orange','comet','fish']) await find(id);
-      await advance(750);
-      await page.waitForTimeout(700);
-      await capture(0);
+    async function midHunt(ms, ids, slot, hint = false) {
+      await advance(ms);
+      for (const id of ids) await find(id);
+      await advance(800);
+      await page.mouse.move(8,8);
+      if (hint) {
+        await press('h');
+        assert.equal(await page.locator('.lamp').count(), 2);
+        assert.equal(await page.getAttribute('#game', 'data-time'), 'low');
+      }
+      assert.equal(await page.locator('.marker').count(), 2 * ids.length);
+      await page.waitForTimeout(1050);
+      await capture(slot);
     }
-    if (index===4) {
-      await click('menu');
-      await capture(2);
-      await press('5');
-      await advance(106000);
-      for (const id of ['saturn','globe','lens','rug']) await find(id);
-      await advance(750);
-      await press('h');
-      await page.waitForTimeout(960);
-      await capture(1);
+
+    if (index === 7) await midHunt(63000, ['stripe','shell','curl','keyhole','urchin'], 0);
+    if (index === 9) {
+      await midHunt(56000, ['earth','flower','port','crater','hub'], 1, true);
+      // Retry the finale without a hint to earn the final star.
+      await press('r');
+      found.clear();
     }
+
     for (const {id} of spots) if (!found.has(id)) await find(id);
     assert.ok(await page.isVisible('dialog.results'));
-    if (index===5) {
+    if (index === 9) {
+      assert.equal(await page.evaluate(() => OddPair.totalStars()), 30);
       await advance(2400);
-      await page.waitForTimeout(1150);
+      await page.waitForTimeout(1300);
       await capture(3);
     }
   }
-  assert.deepEqual(errors,[]);
-  console.log('All 52 spots found through the UI, six wins, no browser errors.');
+  assert.deepEqual(errors, []);
+  assert.deepEqual(readdirSync('screenshots').sort(), names);
+  console.log('All 95 changes found through the UI, ten wins, no browser errors.');
 } finally {
   await browser.close();
 }

@@ -86,6 +86,8 @@ OddPair.register('Little Train Station', '#42ffda', [
     return rect(489, 215, 80, 85, grad('gold'), 33) +
       path('M647 272L618 176H708L680 272Z', ink) + rect(609, 169, 109, 23, grad('gold'), 8) +
       rect(452, 258, 268, 108, grad('red'), 24) + rect(452, 272, 210, 11, '#ffb467', 5) +
+      repeat(12, i => dot(474 + i * 17, 341, 4, plum) + dot(473 + i * 17, 339, 3, gold)) +
+      rect(544, 291, 46, 35, plum, 9) + star(567, 308, 15, gold) +
       repeat(4, i => rect(467 + i * 62, 255, 15, 110, grad('gold'), 5)) +
       dot(710, 311, 43, ink, 57) + dot(718, 308, 36, teal, 45) +
       spot('lamp', v => dot(722, 303, 28, gold) + dot(722, 303, 21, v ? ink : cream)) +

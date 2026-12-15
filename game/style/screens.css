@@ -47,16 +47,16 @@ dialog li,dialog label {margin:1rem 0}
 dialog label {display:block}
 input {accent-color:var(--gold);vertical-align:middle}
 dialog .actions {margin-top:1rem}
-.results {width:min(95vw,49rem);padding:1.1rem 1.7rem}
+.results {width:min(95vw,52rem);padding:1.1rem 1.7rem}
 .victory>.stars {font-size:2.55rem;margin-bottom:.46rem}
 .victory .stars i {animation:pop .44s calc(.12s + var(--i)*.2s) backwards}
 .victory .stars i:nth-child(2) {translate:0 -.36em}
-.summary {font-size:.9rem;margin:.7rem 0 1rem}
+.summary {font-size:1rem;margin:.7rem 0 1rem}
 .summary strong {font:900 1.18rem Nunito,sans-serif;color:var(--aqua);margin-left:.6rem}
 .ledger {display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;margin-top:.45rem}
 .ledger:has(div:nth-child(11)) svg {width:2rem}
 .ledger:has(div:nth-child(11)) {row-gap:.27rem}
-.ledger div {display:flex;align-items:center;text-align:left;gap:.3rem;font-size:.82rem;background:#21122d66;border-radius:.55rem;padding:.3rem}
+.ledger div {display:flex;align-items:center;text-align:left;gap:.3rem;font-size:.94rem;background:#21122d88;border-radius:.55rem;padding:.3rem}
 .ledger svg {width:2.46rem;border-radius:.36rem;flex:none}
 .ledger span {margin-left:.25rem}
 footer .timeout {width:100%}
