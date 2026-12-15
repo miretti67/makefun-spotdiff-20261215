@@ -38,13 +38,15 @@ async function playAll(url) {
   const snap = name => page.screenshot({path:'out/' + name + '.png'});
   const read = selector => page.textContent(selector);
   const prefs = () => page.evaluate(() => JSON.parse(localStorage['oddpair.v1']));
-  await page.clock.install();
+  await page.clock.install({time:new Date('2026-12-15T12:00:00Z')});
   await page.goto(url);
   await snap('home');
   await click('help');
   await click('close');
   await click('levels');
   assert.equal(await page.locator('.postcard:enabled').count(), 1);
+  assert.equal(await page.locator('.postcard:disabled').count(), 9);
+  assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight));
   await click('free');
   assert.equal(await page.locator('.postcard:enabled').count(), 10);
   await snap('shelf');
@@ -83,6 +85,7 @@ async function playAll(url) {
   assert.equal(count, 95);
   await page.waitForTimeout(1150);
   await snap('win');
+  assert.ok(await page.locator('dialog.results').evaluate(el => el.scrollHeight <= el.clientHeight));
   await page.reload();
   await click('levels');
   assert.equal(await page.locator('.postcard:enabled').count(), 10);
@@ -157,6 +160,7 @@ async function playAll(url) {
   assert.equal(await read('#score'), '0');
   assert.equal(await read('.float'), 'Try again');
   assert.deepEqual(errors, []);
-  console.log(url, '10 wins, 95 changes, progress, keyboard, hints, timeout. Zero errors or external requests.');
+  console.log(url, '10 campaign wins, 95 changes, daily win, modes, saves, keyboard, loupe, hints and timeout.');
+  console.log('Zero console errors, page errors, failed requests or non-local requests.');
   await page.close();
 }

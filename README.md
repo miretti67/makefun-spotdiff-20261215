@@ -21,6 +21,7 @@ Build the submission locally with `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node m
 ## Verify
 
 - `node tools/verify-differences.mjs` checks the artwork variants, spacing, hit tests, scoring, modes and daily rotation.
+- `node tools/verify-visible-art.mjs` renders each scene in Chrome with one change removed at a time and checks for visible differences inside its hit area.
 - `node tools/play-through.mjs` plays all ten scenes over local files and a temporary localhost server. It uses Chrome and the local Playwright installation configured in `tools/browser.mjs`.
 - `node tools/capture-screenshots.mjs` plays the game and saves lossless 2560×1440 previews in `out/preview/`. FFmpeg downsamples them with Lanczos and encodes the four submission JPEGs.
 
