@@ -31,21 +31,22 @@
 .marker circle {
   fill:none;
   stroke:var(--accent);
-  stroke-width:.49rem;
+  stroke-width:1.47cqw;
   vector-effect:non-scaling-stroke;
   paint-order:stroke;
   stroke-dasharray:none;
   stroke-linecap:round;
   animation:circle .4s ease-out;
-  filter:drop-shadow(0 1.5px white) drop-shadow(0 -1.5px white);
 }
+.marker circle.rim {stroke:#fffdeb;stroke-width:2.23cqw}
+.panel:focus-visible:not(:has(.cursor)) {outline:none}
 .badge {
   position:absolute;top:10%;left:84%;translate:-50% -50%;
-  background:var(--accent);
+  background:var(--ink);
   display:grid;place-items:center;
   font:1000 2.6cqw/1 Nunito,sans-serif;
   border-radius:50%;width:4.7cqw;aspect-ratio:1;
-  border:.32cqw solid white;color:#251936;
+  border:.35cqw solid white;color:white;
 }
 .badge.below {top:90%}
 .missed {--accent:#cf9cff}

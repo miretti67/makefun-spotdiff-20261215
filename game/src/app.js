@@ -11,8 +11,13 @@
     });
   }
 
-  function show(page, markup) {
+  function closeModal() {
     dialog.close();
+    dialog.replaceChildren();
+  }
+
+  function show(page, markup) {
+    closeModal();
     timer?.stop();
     OddPair.playMusic();
     screen = page;
@@ -104,10 +109,10 @@
       case 'retry': start(game.scene.index); break;
       case 'next': start(game.scene.index+1); break;
       case 'help': modal(OddPair.howTo()); break;
-      case 'close': dialog.close(); break;
+      case 'close': closeModal(); break;
       case 'pause': pause(); break;
       case 'resume':
-        dialog.close();
+        closeModal();
         screen = game.status = 'playing';
         runClock();
         break;
@@ -156,7 +161,7 @@
     if (key==='m') action('sound');
     if (key==='escape') {
       e.preventDefault();
-      if (screen==='home') dialog.close();
+      if (screen==='home') closeModal();
       else if (screen==='playing') pause();
       else action(screen==='paused'?'resume':'home');
     }

@@ -14,6 +14,7 @@
     const decoration = missed ? '?' : order;
     const badge = spot.y < radius + 24 ? ' below' : '';
     const ring = `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="rim" cx="50" cy="50" r="46" pathLength="1"/>
       <circle cx="50" cy="50" r="46" pathLength="1"/></svg>
       <b class="badge${badge}">${decoration}</b>`;
     for (const layer of document.querySelectorAll('.effects')) {

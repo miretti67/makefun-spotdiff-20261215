@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+
+const sceneNames = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft','clockworkWorkshop'];
+for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/sceneRegistry',
+  ...sceneNames.map(n=>'scenes/'+n),'scenes/spotBounds','core/differenceModel',
+  'core/hitTesting','core/scoring','core/gameSession']) {
+  await import('../game/src/'+script+'.js');
+}
+const {scenes, rules, scoring, GameSession, hitTest, scenePoint} = OddPair;
+const rng = OddPair.art.random(52);
+assert.deepEqual(scenes.map(s=>s.differences.length),[7,8,8,9,10,10]);
+
+for (const scene of scenes) {
+  const spots = scene.differences;
+  const left = scene.render(), right = scene.render(scene.after);
+  assert.ok(left !== right);
+  assert.equal(new Set(spots.map(s=>s.id)).size,spots.length);
+  assert.equal(new Set(spots.map(d=>(d.x>=400)*2+(d.y>=300))).size,4,scene.title);
+  const game = new GameSession(scene,false);
+  for (const spot of spots) {
+    const {id,x,y,r} = spot;
+    assert.ok(scene.render(new Set([id])) !== left, id);
+    const except = new Set(scene.after);
+    except.delete(id);
+    assert.ok(scene.render(except) !== right, id);
+    assert.ok(r>=14 && r<=70 && x>=30 && y>=30 && x<=770 && y<=570, id);
+    assert.ok(x>=r && y>=r && x+r<=800 && y+r<=600, id);
+    for (const other of spots) {
+      if (other!==spot) assert.ok(Math.hypot(x-other.x,y-other.y)>=90,id+' / '+other.id);
+    }
+    for (const left of [23,654]) {
+      const box = {left,top:154,width:588,height:441};
+      const p = scenePoint(box,left+x*588/800,154+y*441/600);
+      assert.equal(hitTest(scene,p), spot);
+      assert.ok(!hitTest({differences:spots.filter(d=>d!==spot)},p));
+    }
+    assert.equal(game.inspect(spot).spot,spot);
+  }
+  let empty = 0;
+  while (empty<200) {
+    const p = {x:rng()*800,y:rng()*600};
+    if (spots.some(d=>Math.hypot(p.x-d.x,p.y-d.y)<=d.r+rules.grace ||
+      (p.x>=d.bounds[0] && p.x<=d.bounds[2] && p.y>=d.bounds[1] && p.y<=d.bounds[3]))) continue;
+    assert.equal(hitTest(scene,p),undefined);
+    empty++;
+  }
+  assert.ok(scene.render(game.found)===right);
+  assert.equal(game.hint(),undefined);
+  assert.equal(game.stars,3);
+  assert.equal(game.combo,5);
+  console.log(scene.title, spots.length,'verified');
+}
+
+const game = new GameSession(scenes[0],false);
+const spots = game.scene.differences;
+game.advance(3);
+game.inspect(spots[0]);
+assert.equal(game.time,151);
+assert.equal(game.hint().id,'comet');
+game.advance(5);
+assert.equal(game.inspect(spots[1]).points,3000);
+assert.equal(game.score,3750);
+game.inspect({x:2,y:2});
+assert.equal(game.time,144);
+assert.equal(game.combo,1);
+assert.equal(game.score,3600);
+assert.equal(game.inspect(spots[2]),undefined);
+game.advance(.41);
+spots.slice(2).forEach(d=>game.inspect(d));
+assert.equal(game.stars,2);
+game.misses = 3;
+assert.equal(scoring.stars(game),1);
+const zen = new GameSession(scenes[0],true);
+zen.advance(999);
+spots.forEach(d=>zen.inspect(d));
+assert.equal(zen.stars,2);
+assert.equal(zen.bonus,0);
+const timed = new GameSession(scenes[0],false);
+timed.advance(151);
+assert.equal(timed.status,'lost');
+assert.equal(timed.inspect(spots[0]),undefined);
+console.log('52 changes, 1,200 empty points, mirrored clicks, timing, penalties, combo, hints and stars passed.');

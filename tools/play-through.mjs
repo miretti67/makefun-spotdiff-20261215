@@ -15,6 +15,7 @@ try {
   const press = key=>page.keyboard.press(key);
   const snap = name=>page.screenshot({path:'out/'+name+'.png'});
   const click = action=>page.click('[data-action="'+action+'"]');
+  await page.clock.install();
   await page.goto(localGame);
   await snap('home');
   await click('play');
@@ -40,6 +41,31 @@ try {
   await click('levels');
   await snap('shelf');
   assert.equal(await page.locator('.postcard:enabled').count(),3);
+  await press('1');
+  await press('h');
+  assert.equal(await page.locator('.lamp').count(),2);
+  assert.equal(await page.locator('#hints .lit').count(),2);
+  await press('p');
+  assert.ok(await page.isVisible('dialog'));
+  await press('m');
+  await press('Escape');
+  assert.equal(await page.locator('.soundButton .mute').count(),1);
+  for (const key of ['ArrowRight','ArrowRight','ArrowRight','ArrowDown','ArrowDown','Tab','Space']) await press(key);
+  assert.equal(await page.textContent('#left'),'6');
+  assert.equal(await page.locator('.panel:nth-child(2) .cursor').count(),1);
+  for (const [width,height] of [[1024,600],[1920,1080]]) {
+    await page.setViewportSize({width,height});
+    assert.ok(await page.evaluate(()=>document.body.scrollHeight<=innerHeight && document.body.scrollWidth<=innerWidth));
+    await snap('layout'+width);
+  }
+  const panel = await page.locator('.effects').first().boundingBox();
+  const before = await page.textContent('#seconds');
+  await page.mouse.click(panel.x+4,panel.y+4);
+  assert.notEqual(await page.textContent('#seconds'),before);
+  await page.clock.fastForward(160000);
+  await page.waitForSelector('.timeout');
+  assert.equal(await page.locator('.missed').count(),12);
+  await snap('timeout');
   if (process.argv[2]) {
     await page.goto(process.argv[2]);
     await click('play');
