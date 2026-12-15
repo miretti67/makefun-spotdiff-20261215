@@ -3,14 +3,14 @@ OddPair.register('Lantern Harvest Fair', '#45ffcf', [
   ['balloon','easy','color','The balloon turned teal'],
   ['sail','hard','detail','Stripes on a sail'],
   ['flag','hard','shape','A forked pennant'],
-  ['crow','medium','count','One less crow'],
+  ['crow','medium','count','One crow flew away'],
   ['hat','hard','missing','The hat lost its flower'],
   ['lantern','hard','detail','A sun became a moon'],
   ['grin','medium','shape','The pumpkin frowned'],
   ['patch','hard','color','A patch turned purple'],
   ['tap','hard','flip','The tap points right'],
   ['spokes','hard','count','Two more spokes'],
-  ['string','hard','count','One less bale tie'],
+  ['string','hard','count','A bale lost a tie'],
   ['acorn','medium','added','An acorn in the leaves']
 ], function harvestFair(variant, spot, [sky, peach, honey, gold, red, teal, bark, cream]) {
   const {at, cast, path, rect, dot, line, ring, star, shine, shade, repeat, glow, grad} = OddPair.art;
