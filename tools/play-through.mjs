@@ -45,10 +45,11 @@ async function playAll(url) {
   await click('close');
   await click('levels');
   assert.equal(await page.locator('.postcard:enabled').count(), 1);
-  assert.equal(await page.locator('.postcard:disabled').count(), 9);
+  assert.equal(await page.locator('.postcard:disabled').count(), 11);
+  assert.equal(await read('.statRibbon'), '12 scenes · 119 differences · Daily · 4 modes');
   assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight));
   await click('free');
-  assert.equal(await page.locator('.postcard:enabled').count(), 10);
+  assert.equal(await page.locator('.postcard:enabled').count(), 12);
   await snap('shelf');
   await click('free');
   await click('home');
@@ -57,7 +58,7 @@ async function playAll(url) {
   await click('begin');
 
   let count = 0;
-  for (let index = 0; index < 10; index++) {
+  for (let index = 0; index < 12; index++) {
     if (index === 1) {
       await click('home');
       await click('levels');
@@ -82,13 +83,14 @@ async function playAll(url) {
     assert.equal(await page.locator('.ledger > div').count(), spots.length);
     assert.equal((await prefs()).best[index].stars, 3);
   }
-  assert.equal(count, 95);
+  assert.equal(count, 119);
+  assert.equal(await read('.victory h2'), 'Cabinet complete');
   await page.waitForTimeout(1150);
   await snap('win');
   assert.ok(await page.locator('dialog.results').evaluate(el => el.scrollHeight <= el.clientHeight));
   await page.reload();
   await click('levels');
-  assert.equal(await page.locator('.postcard:enabled').count(), 10);
+  assert.equal(await page.locator('.postcard:enabled').count(), 12);
   await press('1');
   await click('begin');
   await page.mouse.move(280, 410);
@@ -160,7 +162,7 @@ async function playAll(url) {
   assert.equal(await read('#score'), '0');
   assert.equal(await read('.float'), 'Try again');
   assert.deepEqual(errors, []);
-  console.log(url, '10 campaign wins, 95 changes, daily win, modes, saves, keyboard, loupe, hints and timeout.');
+  console.log(url, '12 campaign wins, 119 changes, daily win, modes, saves, keyboard, loupe, hints and timeout.');
   console.log('Zero console errors, page errors, failed requests or non-local requests.');
   await page.close();
 }

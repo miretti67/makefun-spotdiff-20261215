@@ -4,7 +4,7 @@ const browser=await openBrowser();
 const page=await browser.newPage(); await page.setViewportSize({width:1600,height:600});
 page.on('console',m=>console.log(m.text()));
 const scenes = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft',
-  'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden'];
+  'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden','midnightLibrary','harvestFair'];
 for(const name of ['config','art/svgKit','art/filters','art/palette','scenes/sceneRegistry',
   ...scenes.map(n=>'scenes/'+n)]){
   await page.addScriptTag({path:'game/src/'+name+'.js'});

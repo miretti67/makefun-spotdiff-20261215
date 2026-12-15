@@ -54,13 +54,13 @@ try {
     return results;
   });
 
-  assert.equal(measurements.length, 95);
+  assert.equal(measurements.length, 119);
   measurements.sort((a,b) => a.count - b.count);
   console.table(measurements.slice(0, 8));
   for (const {title, id, count} of measurements) {
     assert.ok(count >= 80, title + ' / ' + id + ' has only ' + count + ' distinct clickable pixels');
   }
-  console.log('95 independently visible changes within their own clickable regions.');
+  console.log('119 independently visible changes within their own clickable regions.');
 } finally {
   await browser.close();
 }

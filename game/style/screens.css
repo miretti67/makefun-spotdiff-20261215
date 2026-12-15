@@ -14,7 +14,7 @@ button.play {font-size:1.6rem;min-height:3.4rem;min-width:10rem}
 .shelfTop {margin-bottom:1.35rem}
 .shelfTop strong {gap:.45rem;font:900 1.28rem Nunito,sans-serif}
 .shelf {width:min(96vw,65rem)}
-.cards {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2rem .84rem}
+.cards {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.35rem .74rem}
 .shelfBottom {display:flex;align-items:center;justify-content:space-between;margin-top:1.45rem}
 .statRibbon {
   background:#21153188;
@@ -33,7 +33,7 @@ button.play {font-size:1.6rem;min-height:3.4rem;min-width:10rem}
 .preview .icon {left:auto;right:.5rem;width:1.8rem;height:1.8rem;padding:.29rem}
 .postcard:disabled .preview>svg:first-child {filter:saturate(.5) brightness(.77)}
 .caption {gap:.2rem;margin:.43rem .18rem 0}
-.postcard>strong {display:block;font-size:.92rem;margin-top:.48rem;white-space:nowrap}
+.postcard>strong {display:block;font-size:.82rem;margin-top:.62rem;white-space:nowrap}
 .caption span {font-size:.75rem;font-weight:850;color:#764658}
 .caption .stars {font-size:.91rem}
 .stars {gap:.13em}

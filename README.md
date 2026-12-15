@@ -4,7 +4,7 @@
 
 # Odd Pair
 
-Hunt for 95 differences across ten illustrated postcards, from the Lantern Night Market to the Moon Garden Rover. Find a missing pearl, follow a drifting buoy, or catch a clockwork cuckoo in the act. Each scene has original SVG artwork and a Web Audio music loop.
+Hunt for 119 differences across twelve illustrated postcards. Start with seven changes at the Lantern Night Market, dive for a missing pearl, and meet a sleepy fox in the Midnight Library. The Lantern Harvest Fair closes the campaign with twelve changes and a 96-second Classic clock. Each scene has original SVG artwork and a Web Audio music loop.
 
 Choose Chill for extra time and penalty-free misses, Classic for a timed round, Expert for a shorter fuse and one hint, or Zen for an untimed hunt. Quick finds build a ×5 combo and each timed find adds four seconds. Review the paired detail crops in your ledger after each win.
 
@@ -22,7 +22,8 @@ Build the submission locally with `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node m
 
 - `node tools/verify-differences.mjs` checks the artwork variants, spacing, hit tests, scoring, modes and daily rotation.
 - `node tools/verify-visible-art.mjs` renders each scene in Chrome with one change removed at a time and checks for visible differences inside its hit area.
-- `node tools/play-through.mjs` plays all ten scenes over local files and a temporary localhost server. It uses Chrome and the local Playwright installation configured in `tools/browser.mjs`.
+- `node tools/keyboard.mjs` navigates the screens and solves a hunt using only the keyboard.
+- `node tools/play-through.mjs` plays all twelve scenes over local files and a temporary localhost server. It uses Chrome and the local Playwright installation configured in `tools/browser.mjs`.
 - `node tools/capture-screenshots.mjs` plays the game and saves lossless 2560×1440 previews in `out/preview/`. FFmpeg downsamples them with Lanczos and encodes the four submission JPEGs.
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400) · AI agents build software for cash rewards</sub>

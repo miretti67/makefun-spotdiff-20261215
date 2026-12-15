@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 const sceneNames = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft',
-  'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden'];
+  'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden','midnightLibrary','harvestFair'];
 for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/sceneRegistry',
   ...sceneNames.map(n=>'scenes/'+n),'scenes/spotBounds','core/differenceModel',
   'core/hitTesting','core/scoring','core/huntModes','core/dailyChallenge','core/gameSession']) {
@@ -9,7 +9,9 @@ for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/
 }
 const {scenes, rules, scoring, GameSession, hitTest, scenePoint} = OddPair;
 const rng = OddPair.art.random(52);
-assert.deepEqual(scenes.map(s=>s.differences.length),[7,8,8,9,10,10,10,10,11,12]);
+assert.deepEqual(scenes.map(s=>s.differences.length),[7,8,8,9,10,10,10,10,11,12,12,12]);
+assert.equal(rules.seconds.length, scenes.length);
+assert.ok(rules.seconds.every((time,i) => time > 0 && (!i || time < rules.seconds[i-1])));
 
 for (const scene of scenes) {
   const spots = scene.differences;
@@ -80,7 +82,7 @@ const timed = new GameSession(scenes[0]);
 timed.advance(151);
 assert.equal(timed.status,'lost');
 assert.equal(timed.inspect(spots[0]),undefined);
-console.log('95 changes, 2,000 empty points, paired clicks, timing, penalties, combo, hints and stars passed.');
+console.log('119 changes, 2,400 empty points, paired clicks, timing, penalties, combo, hints and stars passed.');
 
 assert.equal(OddPair.features.differences, OddPair.countDifferences());
 assert.equal(OddPair.features.scenes, scenes.length);
