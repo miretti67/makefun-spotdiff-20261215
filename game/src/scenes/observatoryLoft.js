@@ -30,25 +30,28 @@ OddPair.register('Observatory Loft', '#c580ff', [
       path('M402 104L540 36L414 105', teal) + star(409, 101, 10, paper) +
       path('M0 0H150L240 326H470L611 0H800V479H0Z', grad('wall')) +
       line('M150 0L240 326H470L611 0', plum, 29) + line('M150 0L240 326H470L611 0', gold, 5) +
+      repeat(8,i=>at(152+i*11,8+i*40,dot(0,0,7,ink)+dot(0,-1,4,gold))) +
       line('M-12 188A437 449 0 0 1 812 188', ink, 35) + line('M-12 188A437 449 0 0 1 812 188', gold, 5) +
-      repeat(12, i => at(0, 22 + 44 * i, ring(16, 0, 12, '#957367') + shine(16, 0, 10, gold) +
+      repeat(8, i => at(0, 171 + 44 * i, ring(16, 0, 12, '#957367') + shine(16, 0, 10, gold) +
         ring(784, 0, 12, '#957367') + shine(784, 0, 10, gold)));
   }
 
   function drawPlanetMobile() {
     return line('M115 0V60M42 60H204M42 60V184M115 60V126M204 60V165M76 60V218M172 60V177', gold) +
-      dot(42, 184, 24, grad('red')) + dot(204, 165, 17, teal) + star(76, 218, 17, gold) +
+      dot(42, 184, 24, grad('red')) + dot(35,177,6,'#fff1cba0') +
+      dot(204, 165, 17, grad('teal'))+shine(199,159,6) + star(76, 218, 17, gold) +
       star(172, 177, 13, paper) + glow(115, 125, 86, .58) + dot(115, 125, 39, grad('red')) +
       line('M86 108q30 9 59 -2M84 143q34 12 59 0', '#ffec9b88', 6) +
       spot('saturn', gone => gone ? '' : at(115, 125,
-        line('M-39 -10C-112 2 -32 21 40 10Q88 1 39 -9', pink, 9), -22));
+        line('M-39 -10C-112 2 -32 21 40 10Q88 1 39 -9', gold, 9), -22));
   }
 
   function drawChart(x, y, angle, z, framed) {
     return at(x, y, wood(-70, -79, 140, 158) + rect(-61, -70, 122, 140, night) +
       ring(0, 0, 54, indigo, 2) + ring(0, 0, 38, indigo, 2) + line('M0 -60V60M-55 0H55', indigo, 2) +
-      line('M-43 21L-19 -21L18 -34M-43 21L-9 28L31 19', teal) +
-      (framed ? spot('stars', v => v ? '' : line('M18 -34L31 19', teal, 4)) : '') +
+      repeat(4,i=>at(0,0,dot(52,53,3,gold),i*90)) +
+      line('M-43 21L-19 -21L18 -34M-43 21L-9 28L31 19', teal,5) +
+      (framed ? spot('stars', v => v ? '' : line('M18 -34L31 19', teal, 6)) : '') +
       shine(-43, 21) + shine(-19, -21) + shine(18, -34) + shine(-9, 28) + shine(31, 19), angle, z);
   }
 
@@ -72,8 +75,9 @@ OddPair.register('Observatory Loft', '#c580ff', [
         const book = changed => rect(0, -h, 22, h, changed ? gold : color, 3);
         return at(24 * i + 6, 0, (!j && i === 3 ? spot('book', book) : book(false)) +
           line('M4 -7h14M4 ' + (6 - h) + 'h14', gold, 4) + shine(11, 20 - h, 6));
-      }))) + repeat(3, i => at(142, 260 - i * 15,
-        rect(-52, -9, 104, 16, i % 2 ? red : teal, 3) + rect(-34, -6, 84, 10, paper, 2)));
+      }))) + wood(78,268,132,15,walnut) + repeat(3, i => at(142, 261 - i * 15,
+        rect(-52, -9, 104, 16, i % 2 ? red : teal, 3) + rect(-34, -6, 84, 10, paper, 2)+
+        line('M-44 -6V3',gold,3)));
   }
 
   function drawOwl() {
@@ -90,7 +94,7 @@ OddPair.register('Observatory Loft', '#c580ff', [
   function drawGlobe() {
     return at(118, 461, dot(0, 77, 51, gold, 8) + line('M0 74V57', gold, 8) +
       at(0, 0, ring(0, 0, 65, gold, 5) + line('M0 -76V76', gold, 6) +
-        dot(0, 0, 55, grad('teal')) +
+        dot(0, 0, 55, grad('teal')) + ring(0,0,55,ink,3) +
         spot('globe', v => path('M-50 -18L-24 -46L3 -40L-9 -9L-28 -6L-23 10ZM6 8L30 -30L51 -7L24 37H8Z',
           v ? gold : '#75ca78')) +
         fade(.46, line('M-54 0H54M-45 -27H46M-46 27H46M0 -54Q-48 0 0 54Q48 0 0 -54', paper, 2)), 27));
@@ -98,10 +102,13 @@ OddPair.register('Observatory Loft', '#c580ff', [
 
   function drawTelescope() {
     const support = 'M290 513L399 306L502 513M399 306V518';
-    return line(support, ink, 24) + line(support, '#b76638', 12) +
+    return shade(397,516,132,13) + line(support, ink, 24) + line(support, '#b76638', 12) +
+      line('M325 445H469L399 477Z',ink,10) + line('M325 445H469L399 477Z',gold,4) +
+      repeat(3,i=>at(290+i*106,507,rect(-11,-9,22,14,grad('gold'),3),27-i*27)) +
       at(399, 306, rect(-144, -23, 148, 46, grad('teal'), 6) +
         rect(-151, -31, 18, 62, grad('gold'), 6) + rect(-65, -28, 15, 56, gold) +
-        rect(-12, -39, 229, 78, grad('light'), 7) +
+        rect(-12, -39, 229, 78, grad('gold'), 7) +
+        rect(-11,-35,223,9,'#fff7c878',4) + rect(-11,21,223,15,'#7b19334d',4) +
         repeat(4, i => rect(i * 64, -43, 14, 86, plum, 3) + shine(39 + i * 57, 0, 17, walnut)) +
         dot(215, 0, 26, gold, 50) + dot(221, 0, 23, night, 45) +
         spot('lens', v => dot(224, 0, 19, v ? indigo : teal, 39) +
@@ -123,7 +130,7 @@ OddPair.register('Observatory Loft', '#c580ff', [
   }
 
   function drawTeacup() {
-    const steam = line('M0 0c30 -17 -29 -22 0 -40', paper, 4);
+    const steam = line('M0 0c30 -17 -29 -22 0 -40', paper, 6);
     return at(682, 400, dot(0, 30, 58, paper, 7) + ring(41, 8, 17, teal, 8) +
       path('M-39 -8H39Q35 32 0 32T-39 -8', teal) + dot(0, -8, 39, paper, 7) +
       dot(0, -8, 32, plum, 5) + star(0, 12, 13, gold) + at(-26, -20, steam) + at(0, -20, steam) +
@@ -132,11 +139,12 @@ OddPair.register('Observatory Loft', '#c580ff', [
 
   function drawDesk() {
     return wood(521, 444, 34, 105) + wood(730, 444, 34, 105) + wood(558, 450, 170, 61) +
+      rect(570,467,146,35,walnut,5)+shine(586,484,10,gold)+shine(699,484,10,gold) +
       dot(644, 483, 12, gold) + dot(644, 483, 4, plum) + wood(503, 436, 278, 23);
   }
 
   return drawDome() + drawRug() + drawChart(685, 131, 6, 1, true) + drawChart(338, 229, -9, .69) +
-    drawPlanetMobile() + drawBooks() + cast(drawOwl() + drawGlobe() + drawTelescope() + drawRocket()) +
-    drawDesk() + drawCandle() + cast(drawTeacup()) +
-    repeat(14, i => shine(186 + i * 41, 321 + i * 59 % 121, 4 + i % 6, gold));
+    drawPlanetMobile() + cast(drawBooks()) + cast(drawOwl() + drawGlobe() + drawTelescope() + drawRocket()) +
+    cast(drawDesk()) + drawCandle() + cast(drawTeacup()) +
+    repeat(9, i => shine(186 + i * 41, 321 + i * 59 % 121, 4 + i % 6, gold));
 });

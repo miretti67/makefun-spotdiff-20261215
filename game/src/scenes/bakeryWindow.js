@@ -17,7 +17,10 @@ OddPair.register('Bakery Window', '#ff5590', [
   function drawWallpaper() {
     return rect(0, 0, 800, 600, grad('wall')) + repeat(21, i => at(i * 40, 0,
       rect(0, 0, 17, 432, '#ffd49522') + repeat(8, j => shine(8, j * 56, 10, '#ffda9955')))) +
-      wood(0, 418, 800, 23) + rect(0, 441, 800, 138, plum) + wood(0, 565, 800, 35);
+      wood(0, 418, 800, 23) + rect(0, 441, 800, 138, grad('deep')) +
+      repeat(9,i=>at(46+i*90,441, glow(0,24,64,.35)+
+        path('M-45 0H45Q0 26 -45 0',cocoa)+dot(0,11,4,gold))) +
+      wood(0, 565, 800, 35);
   }
 
   function drawLamp(off) {
@@ -26,15 +29,17 @@ OddPair.register('Bakery Window', '#ff5590', [
   }
 
   function drawVillage() {
-    return wood(478, 21, 315, 268) + rect(490, 32, 290, 240, '#555292') +
-      dot(611, 88, 36, honey) + repeat(5, i => at(501 + i * 59, 207 + 11 * Math.sin(i),
+    return wood(478, 21, 315, 268) + rect(490, 32, 290, 240, '#393771') +
+      glow(611,88,90,.5)+dot(611, 88, 36, honey) +
+      path('M490 178Q550 103 633 168T775 141V265H490','#6863a1') +
+      repeat(5, i => at(501 + i * 59, 207 + 11 * Math.sin(i),
         rect(-28, 0, 57, 70, i % 2 ? cocoa : plum) + path('M-38 0L0 -34L36 0', ink) +
         line('M-32 -4L0 -33L34 -4', paper, 8) +
         repeat(4, j => rect(-19 + j % 2 * 25, j < 2 ? 8 : 36, 13, 19, gold, 2)))) +
       rect(668, 166, 10, 103, ink) + path('M644 120L673 94L702 120Z', ink) +
       (variant.has('street') ? '' : glow(673, 145, 91)) + spot('street', drawLamp) +
       repeat(79, i => dot(495 + rng() * 280, 36 + rng() * 224, 1.4 + i % 3, paper)) +
-      rect(490, 265, 287, 10, paper, 4);
+      rect(490, 265, 287, 10, paper, 4) + wood(478,274,314,12,cocoa);
   }
 
   function drawCurtain() {
@@ -58,9 +63,9 @@ OddPair.register('Bakery Window', '#ff5590', [
   }
 
   function drawLights() {
-    return line('M0 72Q226 276 484 38', cocoa) + repeat(15, i => {
+    return line('M0 72Q226 217 484 38', cocoa) + repeat(15, i => {
       const t = i / 14;
-      const y = 72 + 408 * t - 442 * t * t;
+      const y = 72 + 290 * t - 324 * t * t;
       return at(452 * t + 32 * t * t, y, glow(0, 8, 28) + dot(0, 9, 5, paper, 8));
     });
   }
@@ -68,7 +73,7 @@ OddPair.register('Bakery Window', '#ff5590', [
   function drawCandle(x) {
     return at(x, 229, rect(-6, -34, 12, 39, teal, 2) +
       repeat(3, i => line('M-5 ' + (-23 + i * 11) + 'l10 -7', paper)) +
-      glow(0, -45, 27) + flame(0, -34, gold, .75));
+      glow(0, -45, 28) + flame(0, -34, gold, .98));
   }
 
   function drawTier(w, base, color) {
@@ -80,14 +85,16 @@ OddPair.register('Bakery Window', '#ff5590', [
 
   function drawCake() {
     return shade(152, 414, 103) + path('M86 414Q154 408 133 354H169Q149 408 218 414Z', teal) +
-      rect(36, 350, 230, 18, grad('teal'), 9) + repeat(4, i => drawCandle(95 + i * 28)) +
+      rect(36, 350, 230, 18, grad('teal'), 9) + rect(44,352,214,4,gold,2) +
+      ring(151,384,13,gold,4) + repeat(4, i => drawCandle(95 + i * 28)) +
       spot('candle', gone => gone ? '' : drawCandle(207)) +
       drawTier(140, 229, paper) + drawTier(200, 291, '#ff9eaa') +
       repeat(9, i => dot(71 + 20 * i, 283, 8, i % 2 ? red : paper));
   }
 
   function drawJam(x, color) {
-    return at(x, 221, rect(-19, 0, 38, 41, color, 7) + rect(-21, -7, 42, 11, paper, 3) +
+    return at(x, 221, shade(0,41,21,4) + rect(-19, 0, 38, 41, color, 7) + rect(-21, -7, 42, 11, paper, 3) +
+      repeat(4,i=>rect(i*10-18,-7,6,10,honey,2)) +
       rect(-18, 11, 36, 22, honey, 3) + star(0, 22, 10, red) + rect(-15, 4, 4, 31, '#fff8'));
   }
 
@@ -106,14 +113,17 @@ OddPair.register('Bakery Window', '#ff5590', [
   }
 
   function drawBaguette(x, angle, change) {
-    const cut = line('M-10 -7L10 6', '#b0482c', 7);
-    return at(x, 352, rect(-23, -65, 46, 129, honey, 22) +
+    const cut = path('M-15 -9Q-2 -12 15 9Q0 12 -15 -9','#923535') +
+      line('M-11 0Q-3 8 6 10',paper,3);
+    return at(x, 352, rect(-23, -65, 46, 129, '#da7841', 22) +
+      rect(-22,-65,40,125,honey,20) + line('M-17 -36V0',paper,3) +
       repeat(4, i => at(0, -46 + 21 * i, i === 1 && change ? spot('bread', v => v ? '' : cut) : cut)), angle);
   }
 
   function drawBreadBasket() {
     return drawBaguette(657, -21) + drawBaguette(707, 1, true) + drawBaguette(755, 21) +
       rect(620, 377, 174, 49, grad('clay'), 19) +
+      repeat(9,i=>line('M'+(641+i*15)+' 383l-6 34','#87334377',6)) +
       repeat(3, i => rect(618, 376 + i * 16, 178, 6, gold, 3));
   }
 
@@ -121,6 +131,7 @@ OddPair.register('Bakery Window', '#ff5590', [
     return at(x, 513, path('M-32 0H32L23 48H-23Z', teal) +
       repeat(5, i => rect(-19 + 9 * i, 0, 4, 45, '#91e0ca', 2)) +
       dot(0, 1, 35, '#ff96ae', 15) + dot(0, -14, 27, paper, 15) + dot(0, -26, 17, paper, 15) +
+      repeat(5,i=>at(i*10-20,5-i%2*5,rect(-3,-2,7,3,i%2?red:paper,2),i*66)) +
       (change ? spot('cherry', v => v ? '' : drawCherry()) : drawCherry()));
   }
 
@@ -131,14 +142,17 @@ OddPair.register('Bakery Window', '#ff5590', [
   function drawMouse() {
     return at(84, 531, line('M0 14Q-56 29 -40 0', rose, 5) + dot(0, 5, 28, '#af8498', 23) +
       repeat(2, i => at(i ? 20 : -20, -35, dot(0, 0, 17, '#af8498') + dot(0, 0, 10, rose))) +
-      dot(0, -17, 30, '#d8adbb', 24) + face(0, -21) + dot(0, -17, 4, cocoa));
+      dot(0, -17, 30, '#d8adbb', 24) + face(0, -21) + dot(0, -17, 4, cocoa) +
+      line('M-24 -9l-12 -3M-23 -6l-12 3M24 -9l12 -3M23 -6l12 3',paper,2) +
+      dot(-11,25,8,rose,5)+dot(11,25,8,rose,5));
   }
 
   function drawPie() {
-    return at(679, 532, dot(0, 0, 104, honey, 34) + dot(0, -2, 96, red, 25) +
-      repeat(10, i => at(-81 + i * 18, 0, line('M-9 -17l18 34M9 -17l-18 34', gold, 5))) +
+    return at(679, 532, dot(0, 0, 104, honey, 34) + dot(0, -2, 96, red, 28) +
+      repeat(7, i => at(-75 + i * 25, 0, line('M-12 -21l23 22M12 -21l-23 22', honey, 6))) +
       path('M-110 0H110L91 33H-91Z', grad('clay')) + rect(-111, 0, 222, 9, honey, 4) +
-      repeat(3, i => at(-42 + i * 42, -30, line('M0 0q18 -10 0 -19t0 -19', '#fff5cf99', 4))));
+      repeat(13,i=>dot(-96+i*16,4,8,gold,6)) +
+      repeat(3, i => at(-42 + i * 42, -35, line('M0 0q18 -10 0 -19t0 -19', '#fff5cf99', 4))));
   }
 
   return drawWallpaper() + drawVillage() + at(477, 16, drawCurtain()) +
