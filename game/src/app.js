@@ -105,6 +105,11 @@
       case 'home': show('home', OddPair.titleScreen(scenes[continueIndex()])); break;
       case 'menu': case 'levels': show('levels',OddPair.levelSelect()); break;
       case 'level': start(+el.dataset.index); break;
+      case 'free':
+        prefs.freePlay = !prefs.freePlay;
+        store.save();
+        action('levels');
+        break;
       case 'play': start(continueIndex()); break;
       case 'retry': start(game.scene.index); break;
       case 'next': start(game.scene.index+1); break;
@@ -168,8 +173,8 @@
     if (key==='p' && ['playing','paused'].includes(screen)) action(screen==='paused'?'resume':'pause');
     if (key==='h' && screen==='playing') action('hint');
     if (key==='r' && !['levels','home'].includes(screen)) action('retry');
-    if (key==='n' && screen==='won') action(game.scene.index===5?'levels':'next');
-    if (screen==='levels' && /^[1-6]$/.test(key)) start(+key-1);
+    if (key==='n' && screen==='won') action(game.scene.index===scenes.length-1?'levels':'next');
+    if (screen==='levels' && /^[0-9]$/.test(key)) start((+key || 10)-1);
   });
   action('home');
 })();

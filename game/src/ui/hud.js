@@ -12,7 +12,8 @@
   OddPair.header = function header({scene}) {
     return `<header>
       <div class="scene-title">${postcardStamp()}
-        <div><small>Scene 0${scene.index+1} <span>/ 06</span></small><h1>${scene.title}</h1></div>
+        <div><small>Scene ${OddPair.sceneNumber(scene.index)} <span>/ ${OddPair.scenes.length}</span></small>
+          <h1>${scene.title}</h1></div>
       </div>
       <div class="count"><div>${icon('rays')}<b id="left"></b> LEFT ${icon('rays')}</div>
         <div id="pips" aria-hidden="true"></div>

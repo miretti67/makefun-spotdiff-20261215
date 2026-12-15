@@ -3,12 +3,15 @@ import {openBrowser} from './browser.mjs';
 const browser=await openBrowser();
 const page=await browser.newPage(); await page.setViewportSize({width:1600,height:600});
 page.on('console',m=>console.log(m.text()));
-for(const name of ['config','art/svgKit','art/filters','art/palette','scenes/sceneRegistry',...['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft','clockworkWorkshop'].map(n=>'scenes/'+n)]){
+const scenes = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft',
+  'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden'];
+for(const name of ['config','art/svgKit','art/filters','art/palette','scenes/sceneRegistry',
+  ...scenes.map(n=>'scenes/'+n)]){
   await page.addScriptTag({path:'game/src/'+name+'.js'});
 }
 await page.addStyleTag({content:'body {display:flex;margin:0}svg{width:800px;height:600px}'});
 const bounds=[];
-for(let index=0;index<6;index++){
+for(let index=0;index<scenes.length;index++){
   bounds.push(await page.evaluate(i=>{
     const scene=OddPair.scenes[i];
     document.body.innerHTML=scene.render(undefined,'a')+scene.render(scene.after,'b');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 
-const sceneNames = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft','clockworkWorkshop'];
+const sceneNames = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','observatoryLoft',
+  'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden'];
 for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/sceneRegistry',
   ...sceneNames.map(n=>'scenes/'+n),'scenes/spotBounds','core/differenceModel',
   'core/hitTesting','core/scoring','core/gameSession']) {
@@ -8,7 +9,7 @@ for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/
 }
 const {scenes, rules, scoring, GameSession, hitTest, scenePoint} = OddPair;
 const rng = OddPair.art.random(52);
-assert.deepEqual(scenes.map(s=>s.differences.length),[7,8,8,9,10,10]);
+assert.deepEqual(scenes.map(s=>s.differences.length),[7,8,8,9,10,10,10,10,11,12]);
 
 for (const scene of scenes) {
   const spots = scene.differences;
@@ -79,4 +80,4 @@ const timed = new GameSession(scenes[0],false);
 timed.advance(151);
 assert.equal(timed.status,'lost');
 assert.equal(timed.inspect(spots[0]),undefined);
-console.log('52 changes, 1,200 empty points, mirrored clicks, timing, penalties, combo, hints and stars passed.');
+console.log('95 changes, 2,000 empty points, paired clicks, timing, penalties, combo, hints and stars passed.');

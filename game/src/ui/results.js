@@ -13,12 +13,13 @@
   }
 
   OddPair.winScreen = function winScreen(game) {
-    const final = game.scene.index === 5;
-    const title = final ? 'Cabinet complete' : 'All spotted!';
+    const final = game.scene.index === OddPair.scenes.length - 1;
+    const complete = OddPair.scenes.every(scene => OddPair.store.state.best[scene.index]);
+    const title = final && complete ? 'Cabinet complete' : 'All spotted!';
     const next = final ? button('levels','Level select','Level select','primary') :
       button('next','Next scene','Next scene '+icon('play'),'primary');
     return `<div class="victory">${stars(game.stars)}<h2>${title}</h2>
-      <small>${game.scene.title} ${final?' · '+OddPair.totalStars()+' / 18 stars':''}</small>
+      <small>${game.scene.title} · ${OddPair.totalStars()} / ${3 * OddPair.scenes.length} stars</small>
       <div class="summary">${number(game.score-game.bonus)} points &nbsp; +${number(game.bonus)} time bonus
         <strong>${number(game.score)} total</strong></div>
       <h3>Difference ledger</h3>${ledger(game)}

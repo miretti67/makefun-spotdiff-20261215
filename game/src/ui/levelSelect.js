@@ -1,28 +1,44 @@
-OddPair.levelSelect = function levelSelect() {
-  const {scenes, icon, button, stars, number, store} = OddPair;
-  function postcard(scene,i) {
-    const best = store.state.best[i];
-    const locked = !store.unlocked(i);
-    const info = locked ? `Finish ${scenes[i-1].title} to unlock` :
-      best ? 'Best '+number(best.score) : scene.differences.length+' differences';
-    return `<button class="postcard" data-action="level" data-index="${i}" ${locked?'disabled':''}
-      aria-label="${scene.title}, ${info}">
-      <div class="preview">
-        ${scene.render(undefined, 'level'+i, '0 60 800 440')}
-        <b>0${i+1}</b>${locked?icon('lock'):''}
-      </div>
-      <div class="caption"><strong>${scene.title}</strong>${stars(best?.stars||0)}</div>
-      <div class="caption"><span>${info}</span>
-      <div class="difficulty">${OddPair.art.repeat(6,k=>`<i class="${k<=i?'lit':''}"></i>`)}</div></div>
-    </button>`;
-  }
-  return `<div class="shelf">
-    <div class="shelfTop">
-      ${button('home','Back',icon('back')+' Back')}<h2>Choose a scene</h2>
-      <strong>${icon('star')} ${OddPair.totalStars()} / 18</strong>
-    </div>
-    <div class="cards">${scenes.map(postcard).join('')}</div>
-  </div>`;
+// Postcards display actual scenes, earned stars and saved high scores.
+OddPair.totalStars = () => OddPair.scenes.reduce((sum, scene) =>
+  sum + (OddPair.store.state.best[scene.index]?.stars || 0), 0);
+
+OddPair.statRibbon = function statRibbon() {
+  return '<div class="statRibbon">' + OddPair.scenes.length + ' scenes · ' +
+    OddPair.countDifferences() + ' differences</div>';
 };
 
-OddPair.totalStars = () => Object.values(OddPair.store.state.best).reduce((n,b)=>n+b.stars,0);
+OddPair.levelSelect = function levelSelect() {
+  const {scenes, button, icon, store, sceneNumber, number, stars} = OddPair;
+
+  function postcard(scene, i) {
+    const best = store.state.best[i];
+    const locked = !store.unlocked(i);
+    const info = locked ? 'Finish ' + sceneNumber(i - 1) :
+      best ? 'Best ' + number(best.score) : scene.differences.length + ' changes';
+    const accessible = [scene.title, info, (best?.stars || 0) + ' stars'].join(', ');
+    return `<button class="postcard" data-action="level" data-index="${i}"
+      aria-label="${accessible}" ${locked ? 'disabled' : ''}>
+      <div class="preview">
+        ${scene.render(undefined, 'level' + i)}
+        <b>${sceneNumber(i)}</b>${locked ? icon('lock') : ''}
+      </div>
+      <strong>${scene.title}</strong>
+      <div class="caption"><span>${info}</span>${stars(best?.stars || 0)}</div>
+    </button>`;
+  }
+
+  return `<div class="shelf">
+    <div class="shelfTop">
+      ${button('home', 'Back', icon('back') + ' Back')}
+      <h2>Choose a scene</h2>
+      <strong>${icon('star')} ${OddPair.totalStars()} / ${scenes.length * 3}</strong>
+    </div>
+    <div class="cards">${scenes.map(postcard).join('')}</div>
+    <div class="shelfBottom">
+      ${OddPair.statRibbon()}
+      <button data-action="free" aria-pressed="${store.state.freePlay}">
+        Play any scene <i class="switch"></i>
+      </button>
+    </div>
+  </div>`;
+};

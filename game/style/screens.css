@@ -13,7 +13,18 @@ button.play {font-size:1.6rem;min-height:3.4rem;min-width:10rem}
 .shelfTop,.caption {justify-content:space-between}
 .shelfTop {margin-bottom:1.35rem}
 .shelfTop strong {gap:.45rem;font:900 1.28rem Nunito,sans-serif}
-.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem}
+.shelf {width:min(96vw,65rem)}
+.cards {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2rem .84rem}
+.shelfBottom {display:flex;align-items:center;justify-content:space-between;margin-top:1.45rem}
+.statRibbon {
+  background:#21153188;
+  color:var(--gold);
+  border:1px solid #ffce5c66;
+  border-radius:2rem;
+  padding:.47rem 1.2rem;
+  font-size:1.23rem;
+  font-weight:950;
+}
 .postcard {display:block;padding:.44rem .44rem .77rem;background:var(--cream);color:var(--ink);border:0;border-radius:.64rem;box-shadow:0 .25rem #bc865f,0 .55rem .9rem #211331}
 .postcard:enabled:hover {transform:translateY(-.3rem) rotate(-1deg);filter:none}
 .preview {position:relative;border-radius:.38rem;overflow:hidden}
@@ -22,11 +33,9 @@ button.play {font-size:1.6rem;min-height:3.4rem;min-width:10rem}
 .preview .icon {left:auto;right:.5rem;width:1.8rem;height:1.8rem;padding:.29rem}
 .postcard:disabled .preview>svg:first-child {filter:saturate(.5) brightness(.77)}
 .caption {gap:.2rem;margin:.43rem .18rem 0}
-.caption strong {font-size:1.06rem}
-.caption span {font-size:.69rem;font-weight:750;color:#805164}
-.difficulty {gap:.15rem;margin:0}
-.difficulty i {width:.39rem;border:none;background:#dec4a0}
-.difficulty i.lit {background:#df664a}
+.postcard>strong {display:block;font-size:.92rem;margin-top:.48rem;white-space:nowrap}
+.caption span {font-size:.75rem;font-weight:850;color:#764658}
+.caption .stars {font-size:.91rem}
 .stars {gap:.13em}
 .stars i {font-size:1em}
 .stars .icon {width:1.08em;height:1.08em;color:#d7b993}
@@ -45,6 +54,8 @@ dialog .actions {margin-top:1rem}
 .summary {font-size:.9rem;margin:.7rem 0 1rem}
 .summary strong {font:900 1.18rem Nunito,sans-serif;color:var(--aqua);margin-left:.6rem}
 .ledger {display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;margin-top:.45rem}
+.ledger:has(div:nth-child(11)) svg {width:2rem}
+.ledger:has(div:nth-child(11)) {row-gap:.27rem}
 .ledger div {display:flex;align-items:center;text-align:left;gap:.3rem;font-size:.82rem;background:#21122d66;border-radius:.55rem;padding:.3rem}
 .ledger svg {width:2.46rem;border-radius:.36rem;flex:none}
 .ledger span {margin-left:.25rem}
@@ -53,7 +64,10 @@ footer .timeout {width:100%}
 @media(max-width:899px){
   .cards {grid-template-columns:1fr 1fr}
   .home .actions,.timeout,.actions {flex-wrap:wrap}
-  .postcard .stars,.difficulty {display:none}
+  .postcard>strong {font-size:min(2.98vw,1.06rem)}
+  .shelfBottom {flex-direction:column;gap:1rem}
+  .shelfTop {gap:.5rem}
+  .shelfTop strong,.statRibbon {font-size:1rem}
   .shelfTop h2,.timeout h2 {font-size:1.3rem}
   .corner {top:.6rem;right:.6rem}
   .ledger {grid-template-columns:1fr}

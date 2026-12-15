@@ -1,7 +1,7 @@
 (() => {
   const key = 'oddpair.v1';
   const state = {
-    best: {}, muted: false, music: true, volume: 0.32, zen: false,
+    best: {}, muted: false, music: true, volume: 0.32, zen: false, freePlay: false,
     reduced: matchMedia('(prefers-reduced-motion: reduce)').matches
   };
   try {
@@ -21,7 +21,7 @@
     save();
   }
   function unlocked(index) {
-    return index === 0 || preview || !!state.best[index-1];
+    return index === 0 || preview || state.freePlay || !!state.best[index-1] || !!state.best[index];
   }
   OddPair.store = {state, save, record, unlocked};
   save();
