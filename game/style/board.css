@@ -1,0 +1,73 @@
+#game {width:calc(96 * var(--unit));--time:var(--aqua)}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.panel {
+  position:relative;
+  border:.39rem solid var(--cream);
+  background:var(--cream);
+  border-radius:1.08rem;
+  box-shadow:0 .25rem #c69573,0 .65rem 1.3rem #160c2980;
+  cursor:crosshair;
+  touch-action:manipulation;
+  container-type:inline-size;
+}
+.panel > svg {width:100%;border-radius:.71rem}
+.effects {position:absolute;inset:0;overflow:hidden;border-radius:.71rem;pointer-events:none}
+.ribbon {
+  position:absolute;
+  bottom:-1.06rem;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--ink);
+  background:var(--cream);
+  border-radius:.2rem .2rem .7rem .7rem;
+  padding:.22rem 1rem .32rem;
+  box-shadow:0 .19rem #c69573;
+  pointer-events:none;
+}
+.ribbon:before,.ribbon:after {content:'✦';color:#c47550;margin:0 .55em}
+.effects > div {position:absolute;aspect-ratio:1;translate:-50% -50%}
+.marker {z-index:2;animation:pop .36s ease-out;filter:drop-shadow(0 .18rem .12rem #221031aa)}
+.marker > svg {width:100%;height:100%;overflow:visible}
+.marker circle {
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:.49rem;
+  vector-effect:non-scaling-stroke;
+  paint-order:stroke;
+  stroke-dasharray:none;
+  stroke-linecap:round;
+  animation:circle .4s ease-out;
+  filter:drop-shadow(0 1.5px white) drop-shadow(0 -1.5px white);
+}
+.badge {
+  position:absolute;top:10%;left:84%;translate:-50% -50%;
+  background:var(--accent);
+  display:grid;place-items:center;
+  font:1000 2.6cqw/1 Nunito,sans-serif;
+  border-radius:50%;width:4.7cqw;aspect-ratio:1;
+  border:.32cqw solid white;color:#251936;
+}
+.badge.below {top:90%}
+.missed {--accent:#cf9cff}
+.float {z-index:4;animation:float 1s both;text-align:center;color:white;text-shadow:0 2px 2px #281435,-1px -1px #281435;font:1000 3.4cqw/1 Nunito,sans-serif;white-space:nowrap}
+.effects .float {aspect-ratio:auto;width:max-content!important}
+.bad {color:#ffad90}
+.miss {border:.45rem solid #ff593e;animation:ripple .45s both}
+.lamp {
+  border:.26rem dashed #fffbb3;
+  border-radius:50%;
+  box-shadow:0 0 1.7rem .6rem #ffd94d, inset 0 0 1.7rem .5rem #ffdb59,0 0 0 100vmax #1c102b45;
+  animation:sweep 3s both;
+  color:white;
+  font-size:2rem;
+  text-shadow:0 0 .36rem #ffc400;
+}
+.lamp b,.lamp i {position:absolute;right:0;top:-.4em}
+.lamp i {top:80%;left:0}
+.cursor {z-index:4;border-radius:50%;border:3px solid white;box-shadow:0 0 0 2px black,inset 0 0 0 1px black}
+.cursor:after,.cursor:before {position:absolute;content:'';background:white;left:50%;top:50%;translate:-50% -50%;width:180%;height:2px;box-shadow:0 0 1px 1px #221432}
+.cursor:after {rotate:90deg}
+@media(max-width:899px){
+  #game {width:94vw;padding:1rem 0}
+  .pair {grid-template-columns:1fr;gap:1.7rem}
+}
