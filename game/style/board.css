@@ -52,6 +52,22 @@
 .missed {--accent:#cf9cff}
 .float {z-index:4;animation:float 1s both;text-align:center;color:white;text-shadow:0 2px 2px #281435,-1px -1px #281435;font:1000 3.4cqw/1 Nunito,sans-serif;white-space:nowrap}
 .effects .float {aspect-ratio:auto;width:max-content!important}
+.effects .float {background:#241635e8;border-radius:1em;padding:.25em .48em}
+.magnifier {
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--ink);
+  box-shadow:0 0 0 .28rem var(--cream),0 0 0 .48rem var(--ink),0 .55rem .9rem #190b2c99;
+  z-index:3;
+}
+.magnifier svg {width:100%;height:100%}
+.magnifier:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  box-shadow:inset 0 0 1rem #24153866;
+}
 .bad {color:#ffad90}
 .miss {border:.45rem solid #ff593e;animation:ripple .45s both}
 .lamp {

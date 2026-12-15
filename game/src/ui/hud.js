@@ -9,10 +9,12 @@
         path('M-21 17L8 -2L21 12V22H-21','#2e6987')+shine(-13,-17,5),-12) +
       shine(65,15,12,'#ffcc54')+'</svg>';
   }
-  OddPair.header = function header({scene}) {
+  OddPair.header = function header({scene, mode}) {
+    const chapter = scene.day !== undefined ? 'Daily Challenge' :
+      'Scene ' + OddPair.sceneNumber(scene.index) + ' / ' + OddPair.scenes.length;
     return `<header>
       <div class="scene-title">${postcardStamp()}
-        <div><small>Scene ${OddPair.sceneNumber(scene.index)} <span>/ ${OddPair.scenes.length}</span></small>
+        <div><small>${chapter} <b class="modeBadge">${mode}</b></small>
           <h1>${scene.title}</h1></div>
       </div>
       <div class="count"><div>${icon('rays')}<b id="left"></b> LEFT ${icon('rays')}</div>
@@ -33,7 +35,7 @@
     <div>${button('menu','Menu',icon('menu')+'Menu')}
       ${button('pause','Pause',icon('pause')+'Pause <kbd>P</kbd>')}</div>
     ${button('hint','Hint',icon('bulb')+'Hint <span id="hints"></span><kbd>H</kbd>','primary')}
-    <div>${button('zen','Zen mode',icon('zen')+'Zen <i class="switch"></i>')}
+    <div>${button('loupe','Paired loupe',icon('loupe')+'Loupe <kbd>L</kbd>')}
       ${button('sound','Sound','','soundButton')}</div>
   </footer>`;
 
@@ -46,11 +48,10 @@
     el('pips').innerHTML = art.repeat(total,i=>`<i class="${i<game.found.size?'lit':''}"></i>`);
     el('combo').textContent = '×' + game.combo;
     el('score').textContent = number(game.score);
-    el('hints').innerHTML = art.repeat(3,i=>`<i class="${i<game.hints?'lit':''}"></i>`);
+    el('hints').innerHTML = art.repeat(game.settings.hints,i=>`<i class="${i<game.hints?'lit':''}"></i>`);
     const hint = document.querySelector('[data-action=hint]');
     hint.setAttribute('aria-label', `Hint, ${game.hints} left, costs 250 points`);
     hint.disabled = !game.hints || !count;
-    document.querySelector('[data-action=zen]').setAttribute('aria-pressed', game.zen);
     OddPair.drawFuse(game);
   };
 

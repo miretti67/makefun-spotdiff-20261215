@@ -1,10 +1,11 @@
-OddPair.keyboardCursor = function keyboardCursor(inspect) {
+OddPair.keyboardCursor = function keyboardCursor(inspect, loupe) {
   const panels = [...document.querySelectorAll('.panel')];
   let index = 0;
   const point = {x:400,y:300};
   const hide = () => document.querySelector('.cursor')?.remove();
   function draw() {
     hide();
+    loupe.move(point);
     OddPair.pin(panels[index].querySelector('.effects'), 'cursor', point, 19);
   }
   panels.forEach((panel,i) => {

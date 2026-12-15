@@ -1,0 +1,25 @@
+.home .statRibbon {display:inline-block;font-size:1.1rem;margin-bottom:1rem}
+.home .teaser {margin:1.3rem 0 1.7rem}
+.home .teaser>div {width:36%}
+.home .logo svg {width:min(78%,26rem)}
+.daily {background:linear-gradient(#297b84,#23546a)}
+.extras {margin-top:.85rem}
+.extras button {background:none;border:0;box-shadow:none;text-decoration:underline}
+.extras span {display:flex;align-items:center;gap:.3rem;color:var(--gold)}
+.setup h2 {margin:.4rem 0}
+.choices {display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.3rem 0}
+.choices button {flex-direction:column;gap:.4rem;padding:.82rem .2rem;font-size:.86rem}
+.choices strong {font-size:1.43rem}
+.choices [aria-pressed=true] {
+  color:var(--ink);
+  border-color:#a3ffe7;
+  background:linear-gradient(155deg,#94ffe0,#3acbbd);
+  box-shadow:0 .24rem #216676;
+}
+@media(max-width:899px) {
+  .home .teaser>div {width:48%}
+  .home .statRibbon {font-size:.92rem;padding:.6rem}
+  .home .corner {position:static;margin-top:1rem}
+  .setup {padding:1rem}
+  .choices button {font-size:.8rem}
+}

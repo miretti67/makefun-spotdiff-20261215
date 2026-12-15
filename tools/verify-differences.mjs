@@ -4,7 +4,7 @@ const sceneNames = ['nightMarket','glasshouse','lighthouseCove','bakeryWindow','
   'clockworkWorkshop','winterCabin','coralReef','trainStation','moonGarden'];
 for (const script of ['config','art/svgKit','art/palette','art/filters','scenes/sceneRegistry',
   ...sceneNames.map(n=>'scenes/'+n),'scenes/spotBounds','core/differenceModel',
-  'core/hitTesting','core/scoring','core/gameSession']) {
+  'core/hitTesting','core/scoring','core/huntModes','core/dailyChallenge','core/gameSession']) {
   await import('../game/src/'+script+'.js');
 }
 const {scenes, rules, scoring, GameSession, hitTest, scenePoint} = OddPair;
@@ -17,7 +17,7 @@ for (const scene of scenes) {
   assert.ok(left !== right);
   assert.equal(new Set(spots.map(s=>s.id)).size,spots.length);
   assert.equal(new Set(spots.map(d=>(d.x>=400)*2+(d.y>=300))).size,4,scene.title);
-  const game = new GameSession(scene,false);
+  const game = new GameSession(scene);
   for (const spot of spots) {
     const {id,x,y,r} = spot;
     assert.ok(scene.render(new Set([id])) !== left, id);
@@ -52,7 +52,7 @@ for (const scene of scenes) {
   console.log(scene.title, spots.length,'verified');
 }
 
-const game = new GameSession(scenes[0],false);
+const game = new GameSession(scenes[0]);
 const spots = game.scene.differences;
 game.advance(3);
 game.inspect(spots[0]);
@@ -71,13 +71,55 @@ spots.slice(2).forEach(d=>game.inspect(d));
 assert.equal(game.stars,2);
 game.misses = 3;
 assert.equal(scoring.stars(game),1);
-const zen = new GameSession(scenes[0],true);
+const zen = new GameSession(scenes[0],'Zen');
 zen.advance(999);
 spots.forEach(d=>zen.inspect(d));
 assert.equal(zen.stars,2);
 assert.equal(zen.bonus,0);
-const timed = new GameSession(scenes[0],false);
+const timed = new GameSession(scenes[0]);
 timed.advance(151);
 assert.equal(timed.status,'lost');
 assert.equal(timed.inspect(spots[0]),undefined);
 console.log('95 changes, 2,000 empty points, paired clicks, timing, penalties, combo, hints and stars passed.');
+
+assert.equal(OddPair.features.differences, OddPair.countDifferences());
+assert.equal(OddPair.features.scenes, scenes.length);
+assert.deepEqual(OddPair.features.modes, Object.keys(OddPair.modes));
+const chill = new GameSession(scenes[0], 'Chill');
+chill.inspect(spots[0]);
+chill.inspect(spots[1]);
+const previous = [chill.time, chill.score, chill.combo];
+chill.inspect({x:5, y:5});
+assert.deepEqual([chill.time, chill.score, chill.combo], previous);
+assert.ok(chill.bank > game.bank);
+const expert = new GameSession(scenes[0], 'Expert');
+assert.ok(expert.bank < game.bank);
+expert.inspect({x:5, y:5});
+assert.equal(expert.time, expert.bank - 10);
+assert.equal(expert.score, -300);
+assert.ok(expert.hint());
+assert.equal(expert.hint(), undefined);
+const clean = new GameSession(scenes[0], 'Expert');
+spots.forEach(spot => clean.inspect(spot));
+assert.equal(clean.stars, 3);
+
+const visited = new Set();
+for (let day = 20000; day < 20090; day++) {
+  const daily = OddPair.dailyChallenge(day);
+  assert.deepEqual(daily, OddPair.dailyChallenge(day));
+  visited.add(daily.index);
+  assert.ok(daily.after.size < scenes[daily.index].after.size);
+  const round = new GameSession(daily);
+  daily.differences.forEach(spot => round.inspect(spot));
+  assert.deepEqual(round.found, daily.after);
+  assert.equal(round.status, 'won');
+}
+assert.equal(visited.size, scenes.length);
+let history = OddPair.finishDaily({}, 800, 10300);
+history = OddPair.finishDaily(history, 800, 13000);
+assert.deepEqual(history, {day:800, days:1, score:13000});
+history = OddPair.finishDaily(history, 801, 5000);
+assert.equal(OddPair.streak(history, 802), 2);
+assert.equal(OddPair.streak(history, 803), 0);
+assert.equal(OddPair.finishDaily(history, 803, 8000).days, 1);
+console.log('Four mode rules, 90 reproducible daily pairs and streak rollover passed.');

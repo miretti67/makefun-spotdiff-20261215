@@ -4,7 +4,8 @@ OddPair.totalStars = () => OddPair.scenes.reduce((sum, scene) =>
 
 OddPair.statRibbon = function statRibbon() {
   return '<div class="statRibbon">' + OddPair.scenes.length + ' scenes · ' +
-    OddPair.countDifferences() + ' differences</div>';
+    OddPair.countDifferences() + ' differences · Daily · ' +
+    Object.keys(OddPair.modes).length + ' modes</div>';
 };
 
 OddPair.levelSelect = function levelSelect() {
