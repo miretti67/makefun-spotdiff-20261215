@@ -27,6 +27,12 @@
     app.innerHTML = markup;
     soundButtons();
     window.scrollTo(0, 0);
+    if (page === 'home') app.querySelector('.play').focus({preventScroll:true});
+    if (page === 'levels') {
+      const index = selected?.index ?? continueScene().index;
+      const card = app.querySelector('[data-index="' + index + '"]:enabled');
+      (card || app.querySelector('.postcard:enabled')).focus();
+    }
   }
 
   function modal(html, style = '') {
@@ -44,6 +50,7 @@
   }
 
   function start(scene) {
+    selected = scene;
     game = new OddPair.GameSession(scene, prefs.mode);
     show('playing', OddPair.boardView(game));
     document.querySelectorAll('.panel > svg').forEach((el, i) => {
@@ -51,6 +58,7 @@
     });
     loupe = OddPair.pairedLoupe();
     cursor = OddPair.keyboardCursor(inspect, loupe);
+    app.querySelector('.panel').focus({preventScroll:true});
     OddPair.refresh(game);
     runClock();
   }
@@ -74,6 +82,7 @@
     } else {
       sfx.lose();
       OddPair.timeUp(game);
+      app.querySelector('[data-action=retry]').focus();
     }
   }
 
@@ -132,6 +141,7 @@
         prefs.freePlay = !prefs.freePlay;
         store.save();
         action('levels');
+        app.querySelector('[data-action=free]').focus();
         break;
       case 'daily': setup(OddPair.dailyChallenge()); break;
       case 'play': setup(continueScene()); break;
@@ -195,14 +205,31 @@
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key.toLowerCase();
+    if (dialog.open && key === 'tab') {
+      const controls = dialog.querySelectorAll('button:enabled,input:enabled');
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.target === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+      return;
+    }
+    if (screen === 'home' && !dialog.open && event.target === document.body &&
+        (key === 'enter' || key === ' ')) {
+      event.preventDefault();
+      if (!event.repeat) action('play');
+      return;
+    }
     if (screen === 'playing') cursor(event);
+    if (screen === 'levels' && !dialog.open) OddPair.navigateShelf(event);
     if (event.repeat || event.defaultPrevented) return;
     if (key === 'm') action('sound');
     if (key === 'escape') {
       event.preventDefault();
       if (screen === 'home' || (screen === 'levels' && dialog.open)) closeModal();
       else if (screen === 'playing') pause();
-      else action(screen === 'paused' ? 'resume' : 'home');
+      else if (screen === 'paused') action('resume');
+      else action(screen === 'levels' ? 'home' : 'levels');
       return;
     }
     if (key === 'p' && ['playing','paused'].includes(screen)) {
@@ -212,7 +239,11 @@
     if (key === 'h' && screen === 'playing') action('hint');
     if (key === 'r' && !['levels','home'].includes(screen)) action('retry');
     if (key === 'n' && screen === 'won') action('next');
-    if (!dialog.open && screen === 'levels' && /^[0-9]$/.test(key)) setup(scenes[(+key || 10) - 1]);
+    if (!dialog.open && screen === 'levels' && /^[0-9]$/.test(key)) {
+      const card = app.querySelector('[data-index="' + ((+key || 10) - 1) + '"]:enabled');
+      card?.focus();
+      card?.click();
+    }
   });
   action('home');
 })();

@@ -40,6 +40,12 @@
   };
 
   OddPair.timeUp = function timeUp(game) {
+    for (const panel of document.querySelectorAll('.panel')) {
+      panel.removeAttribute('tabindex');
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-label');
+      panel.inert = true;
+    }
     game.scene.differences.filter(d=>!game.found.has(d.id)).forEach(d=>OddPair.mark(d,0,true));
     document.querySelector('footer').innerHTML = `<div class="timeout">
       <h2>Time’s up</h2><span>Missed spots marked in lilac</span>

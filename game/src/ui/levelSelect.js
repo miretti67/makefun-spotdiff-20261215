@@ -2,6 +2,20 @@
 OddPair.totalStars = () => OddPair.scenes.reduce((sum, scene) =>
   sum + (OddPair.store.state.best[scene.index]?.stars || 0), 0);
 
+OddPair.navigateShelf = function navigateShelf(event) {
+  const card = event.target.closest('.postcard');
+  if (!card) return;
+  const grid = card.parentElement;
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  const step = {ArrowRight:1, ArrowLeft:-1, ArrowDown:columns, ArrowUp:-columns}[event.key];
+  const cards = grid.querySelectorAll(':enabled');
+  if (event.key === 'Home') cards[0].focus();
+  else if (event.key === 'End') cards[cards.length - 1].focus();
+  else if (step) grid.children[+card.dataset.index + step]?.focus();
+  else return;
+  event.preventDefault();
+};
+
 OddPair.statRibbon = function statRibbon() {
   return '<div class="statRibbon">' + OddPair.scenes.length + ' scenes · ' +
     OddPair.countDifferences() + ' differences · Daily · ' +
