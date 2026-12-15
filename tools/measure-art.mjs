@@ -1,6 +1,5 @@
 // Union the actual SVG bounds across both variants, including ancestor transforms.
 import {openBrowser} from './browser.mjs';
-import {writeFileSync} from 'node:fs';
 const browser=await openBrowser();
 const page=await browser.newPage(); await page.setViewportSize({width:1600,height:600});
 page.on('console',m=>console.log(m.text()));
@@ -29,7 +28,7 @@ for(let index=0;index<6;index++){
   },index));
   await page.screenshot({path:'out/art'+index+'.jpg',quality:90});
 }
-const data=bounds.map(b=>'  '+JSON.stringify(b)).join(',\n');
-console.log(data);
-writeFileSync('game/src/scenes/spotBounds.js','// SVG extents measured by tools/measure-art.mjs\nOddPair.bounds = [\n'+data+'\n];\n');
+for (const [i, scene] of bounds.entries()) {
+  console.table(scene);
+}
 await browser.close();

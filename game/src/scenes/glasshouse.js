@@ -1,3 +1,4 @@
+// A botanical conservatory with sunlit panes, a potting bench and visiting pollinators.
 OddPair.register('Glasshouse Morning', '#00f1cc', [
   ['heart', 'easy', 'color', 'The sunflower centre turned pink'],
   ['spout', 'easy', 'missing', 'The watering can lost its spout'],
@@ -7,170 +8,110 @@ OddPair.register('Glasshouse Morning', '#00f1cc', [
   ['wing', 'hard', 'detail', 'Dots appeared on a butterfly'],
   ['tile', 'medium', 'color', 'A floor tile changed colour'],
   ['arm', 'hard', 'added', 'The cactus grew another arm']
-], function glasshouse(variant, spot, [sky, mist, sun, gold, rust, green, deep, paper]) {
-  const { cast, repeat, rect, dot, path, line, ring, at, fade, star, shine, shade, grad, glow, cloud, wood, leaf, plant, pot, face } = OddPair.art;
+], function glasshouse(variant, spot, [sky, mint, honey, gold, coral, green, pine, paper]) {
+  const {cast, at, line, rect, dot, path, ring, fade, star, shine, shade, repeat, grad} = OddPair.art;
+  const {glow, leaf, plant, pot, face, wood, cloud} = OddPair.art;
 
-  function drawGlassReflections() {
-    const shinePath = 'M0 65L56 0H77L22 65ZM35 65L77 13V26L46 65Z';
-    const reflections = repeat(4, i => at(160 + i * 101, 85, path(shinePath, paper)));
-    const ironwork = repeat(7, i => at(100 + i * 100, 59, line('M-47 0Q-43 -32 0 -50Q41 -35 47 0', green, 4) +
-      ring(0, -22, 12, green, 4) +
-      dot(0, -22, 5, gold)));
-    return fade(.28, reflections) + ironwork;
+  function drawWindows() {
+    return rect(0, 0, 800, 460, grad('sky')) + glow(264, 112, 183) + dot(264, 112, 70, honey) +
+      cloud(480, 146, 1.2, '#d9fff4') + cloud(96, 236, 1, mint) +
+      repeat(17, i => dot(i * 51, 370 - i * 29 % 93, 78, '#54b69072', 102)) +
+      spot('glass', v => rect(450, 70, 94, 94, v ? '#cc88ef' : '#a4edd9')) +
+      repeat(8, i => rect(45 + i * 100, 0, 7, 450, green)) +
+      repeat(4, i => rect(0, 63 + i * 101, 800, 8, green)) +
+      fade(.36, repeat(7, i => at(53 + i * 100, 72 + i % 2 * 101,
+        path('M0 64L52 0H75L0 93ZM20 93L92 6V23L35 93', paper)))) +
+      line('M-6 421A406 460 0 0 1 806 421M18 420A382 431 0 0 1 782 420', pine, 14) +
+      line('M9 420A391 452 0 0 1 791 420', honey, 4) +
+      fade(.24, path('M135 0L399 449H554L205 0ZM242 0L583 449H649L277 0Z', paper));
   }
 
-  function drawVines() {
-    return repeat(3, j => at(306 + j * 53, 0, line('M0 -8Q-18 48 4 96', green, 3) +
-      repeat(9 - j * 2, i => leaf(-6 * Math.sin(i * .4), 10 * i, 27 - i, i % 2 ? 132 : -126, i % 2 ? '#77be60' : green)) +
-      dot(-5, 35, 5, rust) +
-      dot(3, 45, 5, rust), j * 12 - 16, .82 - j * .14));
+  function drawFloor() {
+    return rect(0, 450, 800, 150, paper) + repeat(5, row => repeat(10, col => {
+      const tile = changed => rect(28 + col * 95, 461 + row * 37, 90, 32,
+        changed ? '#db745b' : (col + row) % 2 ? '#a4d9bb' : '#f9da94', 5);
+      return row === 2 && col === 5 ? spot('tile', tile) : tile(false);
+    })) + wood(0, 437, 800, 21, green);
   }
 
-  function drawSeedlings() {
-    return at(462, 455, shade(0, 41, 85) +
-      repeat(3, i => at(i * 36 - 36, 0, plant(0, 0, .48) + pot(0, 0, .56))) +
-      wood(-69, 10, 138, 29, '#aa5833') +
-      repeat(4, i => rect(i * 33 - 58, 15, 24, 18, '#743927', 4)));
+  function drawFern(x, y, turn, scale) {
+    return at(x, y, line('M0 0Q-21 -103 0 -195', pine, 5) +
+      repeat(10, i => {
+        const k = -10 * Math.sin(i * .32);
+        return leaf(k, -i * 19, 69 - 4 * i, -59, green) +
+          leaf(k, -i * 19, 65 - 4 * i, 50, i % 2 ? '#81bf59' : '#49ad68');
+      }), turn, scale);
   }
 
-  function drawOrchids() {
-    return repeat(3, j => at(749 + j * 26, 530, line('M0 0Q23 -49 -36 -100', deep, 4) +
-      repeat(4, i => at(-33 + i * 12, -98 + i * 14, repeat(5, k => at(0, 0, dot(0, -9, 7, i % 2 ? '#ff8092' : '#ef4f62', 10), 72 * k)) +
-        dot(0, 0, 6, sun) +
-        dot(0, -1, 3, rust), i * 18, .87)), j * 31 - 30));
+  function drawBasket(raised) {
+    return at(679, raised ? 127 : 160, line('M-35 0L0 -74L35 0', pine, 3) +
+      plant(0, 3, .67, '#258971', '#83c844') + pot(0, -5, .82) +
+      line('M20 -6q22 12 11 46', green, 4) + leaf(33, 24, 26, 142, green));
   }
 
-  function drawPetals() {
-    return repeat(14, i => at(168 + i * 35, 551 + Math.sin(i * 2) * 28, shade(1, 4, 9, 2) + dot(0, 0, 10, i % 3 ? gold : rust, 4), i * 37));
-  }
-
-  function drawElephantEarPot() {
-    return at(69, 503, plant(0, 0, 1.6) + drawMonstera(0, -45, 1.12, -46, deep) +
-      drawMonstera(6, -44, 1.32, 13, green) +
-      drawMonstera(0, 0, 1.23, 56, deep) +
-      drawMonstera(0, 4, 1, -67, green) +
-      pot(0, 0, 1.82));
-  }
-
-  function drawMosaicFloor() {
-    return rect(0, 450, 800, 150, paper) +
-      repeat(5, j => repeat(10, i => i === 6 && j === 2 ?
-        spot('tile', v => at(552, 551, path('M-44 0L0 -16L44 0L0 16Z', v ? rust : sun))) : drawFloor(i, j)));
-  }
-
-  function drawVictorianArch() {
-    return rect(0, 0, 800, 510, grad('sky')) + dot(249, 116, 70, paper) +
-      cloud(82, 150, 1.1, paper) +
-      cloud(537, 160, .94, paper) +
-      repeat(16, i => dot(i * 61, 371, 77, i % 2 ? '#72c6a6' : '#91d599', 65 + i * 71 % 112)) +
-      spot('glass', v => rect(450, 70, 94, 94, v ? '#c49be9' : '#a6e5d7')) +
-      repeat(9, i => rect(46 + 100 * i, 0, 9, 468, green)) +
-      repeat(4, i => rect(0, 64 + i * 98, 800, 10, green)) +
-      path('M0 303Q0 -93 400 -68Q800 -93 800 303V0H0Z', deep) +
-      line('M0 353Q-11 -53 400 -24Q812 -53 800 353', green, 33) +
-      line('M0 353Q-11 -53 400 -24Q812 -53 800 353', sun, 6) +
-      fade(.27, path('M207 0H280L617 521H367ZM318 0H346L711 483H648Z', paper)) +
-      glow(263, 85, 170, .64);
-  }
-
-  function drawCactus() {
-    return at(398, 328, rect(-15, -74, 30, 94, green, 15) + line('M-8 -30H-35V-54', deep, 17) +
-      spot('arm', v => v ? line('M7 -17H35V-43', green, 18) : '') +
-      repeat(6, i => dot(i % 2 ? 6 : -5, -12 - i * 9, 2, paper)) +
-      star(0, -75, 15, '#f34772', 7, .58) +
-      pot(0, 0, .79, grad('gold')));
-  }
-
-  function drawFern(x, y, s, a) {
-    return at(x, y, line('M0 0Q-30 -86 0 -180', deep, 5) +
-      repeat(11, i => [-1, 1].map(b => leaf(-15 * Math.sin((i + 2) * .25), -22 - 14 * i, 56 - 3 * i, b * 59 + i * 2, i % 2 ? green : '#50af72')).join('')), a, s);
-  }
-
-  function drawSunflower(x, y, z, change = false) {
-    return at(x, y, line('M0 0Q14 74 0 138', green, 8) + leaf(5, 81, 72, -57, green) +
-      leaf(5, 102, 76, 55, '#72b542') +
-      repeat(16, i => at(0, 0, dot(0, 32, 12, i % 2 ? gold : '#ff9a22', 25) + dot(0, 33, 4, '#ffec7177', 18), i * 22.5)) +
-      (change ? spot('heart', v => dot(0, 0, 27, v ? '#f74b97' : '#803b31')) : dot(0, 0, 26, '#803b31')) +
-      repeat(12, i => at(0, 0, dot(0, 20, 2, gold), 30 * i)) +
-      face(0, -2, .77) +
-      pot(0, 131, 1.05), 0, z);
-  }
-
-  function drawBasket(x, y, z, c, moving = false) {
-    return at(x, y, line('M-41 0L0 -111L41 0', '#9a5940', 4) +
-      plant(0, 2, .97) +
-      (moving ? spot('ropes', () => pot(0, 0, 1.19, c)) : pot(0, 0, 1.19, c)) +
-      line('M0 -110V0', paper, 3) +
-      repeat(2, j => at(j ? 33 : -33, 0, repeat(6, i => leaf(3 * Math.sin(i), i * 11, 27, 135 * (i % 2 ? -1 : 1), i % 2 ? green : '#95ce50')))), 0, z);
+  function drawSunflower(x, y, size, large = false) {
+    const disk = pink => dot(0, 0, 27, pink ? '#f14c86' : '#743443');
+    return at(x, y, line('M0 0Q-18 76 0 151', green, 9) +
+      leaf(-6, 89, 77, 52, '#70b944') + leaf(-5, 114, 72, -52, green) +
+      pot(0, 138, 1.07) + repeat(16, i => at(0, 0,
+        dot(0, -35, 11, i % 2 ? gold : '#f68c22', 24) +
+        line('M0 -28V-44', '#fff392', 3), 22.5 * i)) +
+      (large ? spot('heart', disk) : disk(false)) +
+      repeat(12, i => at(0, 0, dot(0, -20, 2, honey), 30 * i)) + face(0, -2, .75), 0, size);
   }
 
   function drawButterfly() {
-    return at(380, 201, path('M0 2Q-49 -16 -27 18Q-9 38 0 9Q12 34 28 16Q50 -20 0 2', '#eb4b63') +
-      path('M0 0C-71 22 -50 -83 -17 -42L0 -12L17 -42C50 -83 71 22 0 0', rust) +
-      spot('wing', v => v ? dot(28, -29, 8, paper) + dot(34, -13, 5, paper) + dot(17, -14, 5, paper) : '') +
-      path('M-40 -28Q-38 -9 -13 -6L-25 -32Z', gold) +
-      dot(-21, 12, 6, gold) +
-      dot(21, 12, 6, gold) +
-      dot(0, -4, 5, deep, 21) +
-      line('M0 -18Q-3 -36 -11 -31M0 -18Q3 -36 11 -31', deep), 18);
+    return at(390, 221, repeat(2, i => at(0, 0, path('M0 0C0 -99 91 -53 25 -6C68 19 12 48 0 0', coral) +
+      path('M8 -11Q5 -55 34 -40Q47 -26 8 -11', gold) + dot(22, 11, 8, '#ec4182'),
+      0, i ? '-1 1' : 1)) + dot(0, -3, 5, pine, 22) + line('M0 -17l9 -14M0 -17l-9 -14', pine, 2) +
+      spot('wing', v => v ? dot(26, -35, 7, pine) + dot(17, -22, 5, pine) + dot(36, -46, 4, paper) : ''), 18);
+  }
+
+  function drawCactus() {
+    return at(388, 343, rect(-16, -71, 32, 80, grad('teal'), 16) +
+      line('M-9 -24H-32V-45', green, 16) +
+      spot('arm', v => v ? path('M15 -29Q45 -27 44 -55Q33 -67 28 -52V-44H15', green) : '') +
+      repeat(6, i => shine(i % 2 ? 8 : -7, -13 - i * 9, 4)) +
+      star(1, -73, 15, '#ef4274', 7, .64) + dot(0, -73, 5, gold) + pot(0, 0, .74, grad('gold')));
   }
 
   function drawSnail() {
-    return spot('snail', v => v ? '' : at(646, 374, line('M-18 2H18L24 -14', gold, 13) +
-      line('M22 -13l-3 -14m5 13l10 -8', deep, 2) +
-      dot(19, -27, 3, deep) +
-      dot(34, -22, 3, deep) +
-      dot(-5, -10, 18, '#9a3941') +
-      line('M-13 -1a12 12 0 1 1 17 -14q4 13 -8 12q-8 -2 -2 -10', sun, 4)));
+    return at(649, 366, line('M-21 12H20L27 -3', gold, 10) +
+      dot(27, -5, 8, gold) + dot(30, -6, 2, pine) + line('M24 -8l-4 -10M30 -8l6 -10', pine, 2) +
+      dot(-4, -2, 19, '#ab4152') + line('M11 3C14 -21 -25 -20 -16 3Q-6 17 1 4Q5 -5 -5 -4', honey));
   }
 
-  function drawCan() {
-    return at(344, 499, shade(0, 33, 92, 11) +
-      spot('spout', v => v ? '' : path('M-44 19L-117 -48L-108 -60L-46 -28', green) +
-        at(-115, -57, rect(-7, -22, 15, 44, deep, 6), 44)) +
-      ring(58, -13, 32, green, 12) +
-      ring(0, -42, 43, deep, 9) +
-      rect(-57, -50, 118, 83, grad('teal'), 14) +
-      rect(-62, -53, 128, 10, green, 6) +
-      rect(-47, -35, 9, 42, '#89ead152', 4) +
-      line('M-39 11Q0 30 40 11', gold, 3) +
-      rect(-53, 22, 109, 6, sky, 3) +
-      star(0, -12, 28, paper, 8, .67) +
-      dot(0, -12, 10, gold));
+  function drawWateringCan() {
+    return at(344, 508, shade(0, 41, 112, 18) + ring(9, -27, 43, pine, 12) + ring(57, 1, 37, green, 12) +
+      spot('spout', gone => gone ? '' : path('M-42 15L-129 -68L-116 -80L-40 -40Z', green) +
+        line('M-137 -61l27 -25', pine, 15)) +
+      rect(-62, -43, 125, 89, grad('teal'), 17) + rect(-65, -46, 130, 11, green, 5) +
+      rect(-52, -30, 9, 62, '#67e7cb77', 5) + star(0, 0, 35, paper, 10, .72) +
+      dot(0, 0, 16, gold) + face(0, -2, .54));
   }
 
-  function drawMonstera(x, y, s, a, c) {
-    return at(x, y, path('M0 -84C-40 -147 -98 -58 0 5C98 -58 40 -147 0 -84', c) +
-      line('M0 0V-85', '#acdc82', 3) +
-      repeat(3, i => [-1, 1].map(b => at(17 * b, -30 - i * 18, dot(0, 0, 4, '#143f47', 13), b * 52)).join('')), a, s);
+  function drawMonstera(x, y, angle, color) {
+    return at(x, y, path('M0 0C-89 0 -86 -108 0 -151C86 -108 89 0 0 0', color) +
+      line('M0 4V-124', '#89ce7a', 4) +
+      repeat(4, i => at(0, -18 - i * 22, leaf(-8, 0, 46 - i * 4, -48, pine) +
+        leaf(8, 0, 45 - i * 4, 48, pine))), angle);
   }
 
-  function drawFloor(i, j) {
-    return at(i * 92 + (j % 2) * 46, 483 + 34 * j, path('M-44 0L0 -16L44 0L0 16Z', j % 2 ? '#67bab1' : sun));
+  function drawOrchids() {
+    return at(736, 550, plant(0, 0, 1.5) + repeat(12, i => at(-76 + 14 * i, -i * 29 % 77,
+      repeat(5, j => at(0, 0, dot(0, -8, 6, i % 2 ? '#eb4466' : '#ff898b', 9), j * 72)) +
+      dot(0, 0, 5, paper) + dot(0, 0, 3, gold))) + pot(0, 0, 1.47));
   }
-  return drawVictorianArch() +
-    drawMosaicFloor() + drawGlassReflections() +
-    drawVines() +
-    repeat(7, i => drawFern(26 + i * 9, 411, .86 + i * .1, i * 15 - 46)) +
-    repeat(4, i => drawFern(718 + i * 18, 286, 1.14, i * 25 - 30)) +
-    line('M123 0V122M679 0V88', deep, 4) +
-    drawBasket(123, 165, .91, grad('gold')) +
-    drawBasket(679, variant.has('ropes') ? 102 : 143, .78, grad('clay'), true) +
-    cast(drawButterfly()) +
-    drawSeedlings() +
-    wood(123, 376, 40, 98) +
-    wood(492, 365, 37, 117) +
-    wood(91, 370, 515, 28, '#b3653c') +
-    cast(drawSunflower(310, 271, .55) + drawSunflower(198, 189, 1, true) +
-      drawSunflower(523, 218, .84)) +
-    cast(drawCactus()) +
-    repeat(4, i => at(718, 389, drawFern(0, 0, 1, i * 32 - 46))) +
-    pot(688, 379, 2.2) +
-    cast(drawSnail() + drawCan()) +
-    cast(drawElephantEarPot()) +
-    plant(771, 521, 1.6) +
-    pot(771, 521, 1.56, grad('teal')) +
-    cast(drawOrchids()) +
-    drawPetals() +
-    repeat(14, i => shine(23 + i * 59, 35 + i * 83 % 394, 5 + i % 5, paper));
+
+  return drawWindows() + drawFloor() +
+    drawFern(94, 408, -16, 1.45) + drawFern(725, 377, 18, 1.57) + drawFern(732, 377, -32, 1.21) +
+    line('M679 0V86', pine) + spot('ropes', drawBasket) + at(-371, -12, drawBasket(false), 0, .72) +
+    line('M118 0V65', pine) + wood(168, 397, 34, 88) + wood(542, 397, 34, 88) +
+    wood(127, 381, 480, 25) + cast(drawSunflower(198, 189, 1, true) +
+      drawSunflower(312, 263, .61) + drawSunflower(513, 221, .83) + drawCactus()) +
+    pot(698, 380, 2.32) + cast(spot('snail', v => v ? '' : drawSnail()) + drawButterfly()) +
+    cast(drawWateringCan()) + drawMonstera(124, 496, -26, green) +
+    drawMonstera(117, 523, 35, '#289281') + drawMonstera(85, 574, -36, '#31966b') +
+    pot(112, 519, 2.1) + drawOrchids() +
+    repeat(18, i => shine(58 + i * 39, 85 + i * 83 % 469, 4 + i % 5));
 });
